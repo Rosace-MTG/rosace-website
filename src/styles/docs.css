@@ -1,0 +1,75 @@
+/* The guide wears the colors and the typefaces of the app. */
+:root {
+  --sl-font: 'Hanken Grotesk Variable';
+  --sl-text-body: 1.0625rem;
+  --sl-line-height: 1.65;
+  --sl-color-white: #f5ecd8;
+  --sl-color-gray-1: #ebe1d6;
+  --sl-color-gray-2: #d3c8dc;
+  --sl-color-gray-3: #b0a3bf;
+  --sl-color-gray-4: #6d5d84;
+  --sl-color-gray-5: #3b2e4d;
+  --sl-color-gray-6: #1d1528;
+  --sl-color-black: #120d1a;
+  --sl-color-accent-low: #3d2c56;
+  --sl-color-accent: #6b3fa0;
+  --sl-color-accent-high: #d9c4f5;
+}
+:root[data-theme='light'] {
+  --sl-color-white: #1d1329;
+  --sl-color-gray-1: #2a1f39;
+  --sl-color-gray-2: #3d3150;
+  --sl-color-gray-3: #5e5073;
+  --sl-color-gray-4: #8c7ea1;
+  --sl-color-gray-5: #cdc2da;
+  --sl-color-gray-6: #ece6f3;
+  --sl-color-gray-7: #f4f1f8;
+  --sl-color-black: #fff;
+  --sl-color-accent-low: #e4d9f3;
+  --sl-color-accent: #6b3fa0;
+  --sl-color-accent-high: #53308a;
+}
+.site-title,
+.content-panel h1,
+.sl-markdown-content :is(h2, h3) {
+  font-family: 'Grenze Gotisch', Georgia, serif;
+  font-weight: 600;
+}
+.content-panel h1 {
+  font-size: clamp(2.75rem, 5vw, 3.75rem);
+  line-height: 1;
+}
+.sl-markdown-content h2 {
+  font-size: 2.125rem;
+  line-height: 1.1;
+}
+.site-title {
+  font-size: 1.9rem;
+  color: var(--sl-color-white);
+}
+.site-title img {
+  height: 2.1rem;
+}
+/* The five colors of the app run along the top */
+.page > header.header {
+  border-bottom: 0;
+}
+.page > header.header::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, #e9d9a6 20%, #2358d8 0 40%, #6b3fa0 0 60%, #d4213d 0 80%, #128a56 0);
+}
+.sl-markdown-content img {
+  border-radius: 10px;
+  border: 5px solid #120d1a;
+}
+.sl-markdown-content kbd {
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--sl-color-gray-4);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--sl-color-gray-6);
+  font: 600 0.85em var(--__sl-font);
+}

@@ -1,0 +1,443 @@
+/* The home page is one tall stained glass window: panes of color held by dark lead.
+   The colors come from the app: milk glass acts, amber stands for prices. */
+:root {
+  color-scheme: dark;
+  --lead: #120d1a;
+  --milk: #f5ecd8;
+  --ink: #1d1329;
+  --mist: #c5b9d1;
+  --amber: #f2a71b;
+  --gut: clamp(20px, 5vw, 88px);
+  --slant: clamp(18px, 4vw, 72px);
+  --came: clamp(7px, 0.8vw, 12px); /* the strip of lead between two panes */
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--lead);
+  color: var(--milk);
+  font:
+    18px/1.55 'Hanken Grotesk Variable',
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+.brand,
+.wide li b {
+  font-family: 'Grenze Gotisch', Georgia, serif;
+  font-weight: 600;
+  line-height: 0.98;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(56px, 8.4vw, 136px);
+}
+h2 {
+  font-size: clamp(42px, 5vw, 80px);
+}
+p {
+  margin: 0;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+img,
+svg {
+  display: block;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 3px solid var(--focus, var(--amber));
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.btn {
+  display: inline-block;
+  padding: 15px 26px;
+  border-radius: 10px;
+  background: var(--milk);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.btn:hover {
+  background: #fff;
+}
+.more {
+  font-weight: 600;
+}
+
+/* Top */
+.top {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px var(--gut);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 38px;
+  text-decoration: none;
+}
+.mark {
+  width: 32px;
+  height: 44px;
+}
+.top nav {
+  display: flex;
+  gap: clamp(16px, 2.4vw, 34px);
+  font-size: 16px;
+}
+.top nav a,
+footer nav a {
+  text-decoration: none;
+  padding: 8px 0;
+}
+.top nav a:hover,
+footer nav a:hover {
+  text-decoration: underline;
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 72px);
+  min-height: min(100svh, 980px);
+  padding: 110px var(--gut) calc(var(--slant) + 40px);
+}
+.hero .say {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 28px;
+}
+.hero p {
+  font-size: clamp(18px, 1.5vw, 22px);
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: center;
+}
+.window {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+#rose {
+  width: min(100%, 72svh, 720px);
+}
+.rose {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 140px -30px #6b3fa0;
+}
+/* Light comes through one sector after the other */
+.rose g g {
+  animation: light 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+.rose g g:nth-of-type(2) {
+  animation-delay: 0.1s;
+}
+.rose g g:nth-of-type(3) {
+  animation-delay: 0.2s;
+}
+.rose g g:nth-of-type(4) {
+  animation-delay: 0.3s;
+}
+.rose g g:nth-of-type(5) {
+  animation-delay: 0.4s;
+}
+@keyframes light {
+  from {
+    filter: brightness(0.18) saturate(0.5);
+  }
+}
+.mana {
+  display: flex;
+  margin-top: 14px;
+}
+.mana button {
+  padding: 4px 9px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.mana svg {
+  width: 34px;
+  height: 62px;
+  transition:
+    opacity 0.2s,
+    translate 0.2s;
+}
+.mana .arch,
+.arch {
+  fill: none;
+  stroke: var(--lead);
+  stroke-width: 9;
+}
+.mana button:hover svg {
+  translate: 0 -3px;
+}
+.mana [aria-pressed='false'] svg {
+  opacity: 0.32;
+}
+.hero .hint {
+  font-size: 15px;
+  color: var(--mist);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Panes. Each one is two pieces of glass, and its slanted edges fit those of its neighbours. */
+.pane {
+  --cut: 38%;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 110px);
+  align-items: center;
+  padding: calc(var(--slant) + clamp(44px, 6vw, 96px)) var(--gut);
+  margin-top: calc(var(--came) - var(--slant));
+  background: linear-gradient(
+    94deg,
+    var(--a) calc(var(--cut) - var(--came) / 2),
+    var(--lead) calc(var(--cut) - var(--came) / 2) calc(var(--cut) + var(--came) / 2),
+    var(--b) calc(var(--cut) + var(--came) / 2)
+  );
+  clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 calc(100% - var(--slant)));
+}
+.pane:nth-child(even) {
+  clip-path: polygon(0 0, 100% var(--slant), 100% calc(100% - var(--slant)), 0 100%);
+}
+.pane .say {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  padding-right: clamp(0px, 2vw, 32px);
+}
+.shot {
+  width: 100%;
+  height: auto;
+  border: var(--came) solid var(--lead);
+  border-radius: 18px;
+  background: var(--lead);
+}
+.blue {
+  --a: #17409f;
+  --b: #2358d8;
+  --cut: 47%;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.square {
+  max-width: 680px;
+  justify-self: center;
+}
+.violet {
+  --a: #4a2a76;
+  --b: #6b3fa0;
+}
+.red {
+  --a: #97112d;
+  --b: #d4213d;
+}
+.amber {
+  --a: #f2a71b;
+  --b: #f9c75f;
+  --focus: var(--ink);
+  color: var(--ink);
+}
+.milk {
+  --a: #f5ecd8;
+  --b: #f5ecd8;
+  --focus: #6b3fa0;
+  color: var(--ink);
+}
+.green {
+  --a: #0c5f3b;
+  --b: #128a56;
+  --cut: 50%;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.wide {
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--a);
+}
+.wide .say {
+  justify-items: stretch;
+  gap: 30px;
+}
+.wide ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px clamp(24px, 4vw, 64px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wide li b {
+  display: block;
+  font-size: clamp(30px, 2.8vw, 42px);
+  margin-bottom: 6px;
+}
+.wide .more {
+  justify-self: start;
+}
+.phones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 2vw, 32px);
+  width: 100%;
+  max-width: 660px;
+  justify-self: center;
+}
+.phones .shot {
+  border-radius: clamp(18px, 2.4vw, 34px);
+}
+.phones .shot + .shot {
+  margin-top: clamp(24px, 4vw, 64px);
+}
+
+/* What stays at home */
+.own {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px clamp(32px, 6vw, 110px);
+  align-items: start;
+  padding: clamp(72px, 9vw, 140px) var(--gut);
+}
+.own div {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  font-size: clamp(18px, 1.5vw, 21px);
+}
+
+/* Download */
+.get .glass {
+  width: 100%;
+  height: clamp(90px, 13vw, 200px);
+}
+.get .in {
+  display: grid;
+  gap: 30px;
+  padding: clamp(48px, 6vw, 90px) var(--gut);
+}
+.systems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.systems .btn {
+  display: grid;
+  flex: 0 1 330px;
+  gap: 2px;
+  padding: 20px 26px;
+  font-weight: 500;
+}
+.systems b {
+  font-size: 24px;
+}
+.systems span {
+  font-size: 16px;
+  color: #5e5073;
+}
+.get p {
+  max-width: 44em;
+  color: var(--mist);
+}
+
+/* Foot */
+footer {
+  display: grid;
+  gap: 18px;
+  padding: 34px var(--gut) 48px;
+  border-top: 1px solid #3b2e4d;
+  font-size: 15px;
+}
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+footer p {
+  max-width: 70em;
+  color: #a99dba;
+  font-size: 14px;
+}
+
+@media (max-width: 860px) {
+  .hero,
+  .pane,
+  .own {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero {
+    min-height: 0;
+    padding-top: 118px;
+    gap: 44px;
+  }
+  #rose {
+    width: min(100%, 460px);
+  }
+  .pane {
+    background: var(--a);
+  }
+  .square,
+  .phones {
+    justify-self: stretch;
+  }
+  .wide ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shot {
+    border-radius: 12px;
+  }
+  /* Without the menu on the left, what matters stays readable */
+  .landscape {
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: var(--at, 38%) 0;
+  }
+}
+@media (max-width: 420px) {
+  .brand span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

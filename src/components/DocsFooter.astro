@@ -1,0 +1,21 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { home } from '../i18n.mjs';
+const lang = Astro.currentLocale === 'en' ? 'en' : 'fr',
+  t = home[lang].foot,
+  root = lang === 'fr' ? '/' : '/en/';
+---
+
+<Default />
+<p class="fan">{t.fan} <a href={`${root}legal/`}>{t.legal}</a></p>
+
+<style>
+  .fan {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    font-size: var(--sl-text-xs);
+    line-height: 1.6;
+    color: var(--sl-color-gray-3);
+  }
+</style>

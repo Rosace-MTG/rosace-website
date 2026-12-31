@@ -1,0 +1,199 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import Glass from './Glass.astro';
+import Mark from './Mark.astro';
+import { home } from '../i18n.mjs';
+import { REPO } from '../site.mjs';
+import { band, colorShares, rose } from '../lib/glass.js';
+import { latestRelease } from '../lib/release.mjs';
+import '../styles/home.css';
+
+const { lang } = Astro.props;
+const t = home[lang],
+  root = lang === 'fr' ? '/' : `/${lang}/`,
+  other = lang === 'fr' ? ['/en/', 'en'] : ['/', 'fr'],
+  fill = (text, v) => text.replace('{0}', v),
+  github = `https://github.com/${REPO}`;
+const release = await latestRelease();
+const shots = import.meta.glob('../assets/app/**/*.webp', { eager: true, import: 'default' }),
+  shot = name => shots[`../assets/app/${lang}/${name}.webp`];
+const systems = [
+  ['win', t.get.win],
+  ['mac', t.get.mac],
+];
+---
+
+<Page lang={lang} title={t.title} description={t.description}>
+  <Glass />
+  <header class="top">
+    <a class="brand" href={root}><Mark /><span>Rosace</span></a>
+    <nav aria-label={t.nav.menu}>
+      <a href={`${root}docs/start/`}>{t.nav.docs}</a>
+      <a href={github}>GitHub</a>
+      <a href={other[0]} hreflang={other[1]} lang={other[1]}>{t.nav.other}</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="say">
+        <h1>{t.hero.title}</h1>
+        <p>{t.hero.text}</p>
+        <div class="acts">
+          <a
+            class="btn"
+            id="download"
+            href="#get"
+            data-for={t.hero.downloadFor}
+            data-win={release.win.size ? release.win.url : undefined}
+            data-mac={release.mac.size ? release.mac.url : undefined}>{t.hero.download}</a
+          >
+          <a class="more" href={`${root}docs/start/`}>{t.hero.docs}</a>
+        </div>
+      </div>
+      <div class="window">
+        <div id="rose" set:html={rose(colorShares([]))} />
+        <div class="mana" role="group" aria-label={t.hero.colors}>
+          {
+            Object.entries(t.hero.names).map(([k, name]) => (
+              <button type="button" data-k={k} aria-pressed="true" aria-label={name} title={name}>
+                <svg viewBox="0 0 120 220" aria-hidden="true">
+                  <use href={`#i-g-${k}`} />
+                </svg>
+              </button>
+            ))
+          }
+        </div>
+        <p class="hint">{t.hero.hint}</p>
+      </div>
+    </section>
+
+    <div class="nave">
+      <section class="pane blue">
+        <div class="say">
+          <h2>{t.find.title}</h2>
+          {t.find.text.map(p => <p>{p}</p>)}
+          <a class="more" href={root + t.find.link[1]}>{t.find.link[0]}</a>
+        </div>
+        <Image class="shot square" src={shot('find')} alt={t.find.alt} widths={[480, 760, 1100, 1520]} sizes="(max-width: 860px) 92vw, 48vw" />
+      </section>
+
+      <section class="pane violet">
+        <div class="say">
+          <h2>{t.build.title}</h2>
+          {t.build.text.map(p => <p>{p}</p>)}
+          <a class="more" href={root + t.build.link[1]}>{t.build.link[0]}</a>
+        </div>
+        <Image class="shot landscape" style="--at: 38%" src={shot('suggest')} alt={t.build.alt} widths={[640, 1000, 1500, 2200]} sizes="(max-width: 860px) 150vw, 58vw" />
+      </section>
+
+      <section class="pane red">
+        <div class="say">
+          <h2>{t.buy.title}</h2>
+          {t.buy.text.map(p => <p>{p}</p>)}
+          <a class="more" href={root + t.buy.link[1]}>{t.buy.link[0]}</a>
+        </div>
+        <Image class="shot landscape" style="--at: 36%" src={shot('shop')} alt={t.buy.alt} widths={[640, 1000, 1500, 2200]} sizes="(max-width: 860px) 150vw, 58vw" />
+      </section>
+
+      <section class="pane amber">
+        <div class="say">
+          <h2>{t.worth.title}</h2>
+          {t.worth.text.map(p => <p>{p}</p>)}
+          <a class="more" href={root + t.worth.link[1]}>{t.worth.link[0]}</a>
+        </div>
+        <Image class="shot landscape" style="--at: 44%" src={shot('stats')} alt={t.worth.alt} widths={[640, 1000, 1500, 2200]} sizes="(max-width: 860px) 150vw, 58vw" />
+      </section>
+
+      <section class="pane milk wide">
+        <div class="say">
+          <h2>{t.start.title}</h2>
+          <ol>{t.start.steps.map(([verb, rest]) => <li><b>{verb}</b> {rest}</li>)}</ol>
+          <a class="more" href={root + t.start.link[1]}>{t.start.link[0]}</a>
+        </div>
+        <Image class="shot landscape" style="--at: 36%" src={shot('cards')} alt={t.start.alt} widths={[640, 1000, 1700, 2700]} sizes="(max-width: 860px) 150vw, 92vw" />
+      </section>
+
+      <section class="pane green">
+        <div class="say">
+          <h2>{t.phone.title}</h2>
+          {t.phone.text.map(p => <p>{p}</p>)}
+          <a class="more" href={root + t.phone.link[1]}>{t.phone.link[0]}</a>
+        </div>
+        <div class="phones">
+          <Image class="shot" src={shot('phone-cards')} alt={t.phone.alts[0]} widths={[360, 780]} sizes="(max-width: 860px) 44vw, 24vw" />
+          <Image class="shot" src={shot('phone-decks')} alt={t.phone.alts[1]} widths={[360, 780]} sizes="(max-width: 860px) 44vw, 24vw" />
+        </div>
+      </section>
+    </div>
+
+    <section class="own">
+      <h2>{t.own.title}</h2>
+      <div>
+        <p>{t.own.text}</p>
+        <a class="more" href={root + t.own.link[1]}>{t.own.link[0]}</a>
+      </div>
+    </section>
+
+    <section class="get" id="get">
+      <Fragment set:html={band(colorShares([]), 'get')} />
+      <div class="in">
+        <h2>{t.get.title}</h2>
+        <div class="systems">
+          {
+            systems.map(([k, [name, detail]]) => (
+              <a class="btn" href={release[k].url}>
+                <b>{name}</b>
+                <span>
+                  {detail}
+                  {release[k].size && `, ${fill(t.get.size, release[k].size)}`}
+                </span>
+              </a>
+            ))
+          }
+        </div>
+        <p>
+          {release.version && <><a href={release.page}>{fill(t.get.version, release.version)}</a>. </>}{t.get.note + ' '}<a href={root + t.get.link[1]}>{t.get.link[0]}</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <nav aria-label="Rosace">
+      <a href={`${root}docs/start/`}>{t.foot.docs}</a>
+      <a href={`${root}docs/faq/`}>{t.foot.faq}</a>
+      <a href={github}>{t.foot.code}</a>
+      <a href={`${github}/issues`}>{t.foot.bug}</a>
+      <a href={`${root}legal/`}>{t.foot.legal}</a>
+    </nav>
+    <p>{t.foot.fan}</p>
+  </footer>
+</Page>
+
+<script>
+  import { rose } from '../lib/glass.js';
+
+  /* The rose window takes the colors that are pressed; there is always at least one. */
+  const box = document.querySelector('#rose')!,
+    buttons = [...document.querySelectorAll<HTMLButtonElement>('.mana button')],
+    isOn = (b: HTMLButtonElement) => b.getAttribute('aria-pressed') === 'true';
+  for (const b of buttons)
+    b.addEventListener('click', () => {
+      if (isOn(b) && buttons.filter(isOn).length === 1) return;
+      b.setAttribute('aria-pressed', String(!isOn(b)));
+      const on = buttons.filter(isOn);
+      box.innerHTML = rose(on.map(x => [x.dataset.k, 1 / on.length]));
+    });
+
+  /* On a computer, the first button downloads the right installer. */
+  const link = document.querySelector<HTMLAnchorElement>('#download')!,
+    ua = navigator.userAgent,
+    system = navigator.maxTouchPoints > 1 && /Mac/.test(ua) ? null : /Windows NT/.test(ua) ? 'win' : /Macintosh/.test(ua) ? 'mac' : null,
+    url = system && link.dataset[system];
+  if (url) {
+    link.href = url;
+    link.textContent = link.dataset.for!.replace('{0}', system === 'win' ? 'Windows' : 'macOS');
+  }
+</script>

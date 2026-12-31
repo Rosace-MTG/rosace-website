@@ -1,0 +1,31 @@
+# rosace-mtg.com
+
+The website of [Rosace](https://github.com/raphaelMrci/mtg-collection): a home page and the user guide, in French and English. Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build).
+
+    npm ci
+    npm run dev       # http://localhost:4321
+    npm run build     # writes dist/
+    npm run check     # after a build: no broken link
+
+Requires Node 22.23.4 or later.
+
+| Where                                              | What                                                                             |
+| -------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `src/i18n.mjs`                                     | Texts of the home page, in both languages                                        |
+| `src/components/Home.astro`, `src/styles/home.css` | The home page                                                                    |
+| `src/content/docs/docs/`                           | The guide in French; `src/content/docs/en/docs/` holds the same files in English |
+| `src/assets/app/`                                  | Screenshots of the app, in both languages                                        |
+| `src/lib/glass.js`                                 | Stained glass, copied from `app/public/glass.js` in the app                      |
+| `src/site.mjs`                                     | Address of the site and repository of the app                                    |
+
+A new page of the guide goes in both languages under the same file name, and in the `sidebar` of `astro.config.mjs`.
+
+The download buttons link to the installers of the latest release, read from GitHub during the build. The site is rebuilt every night to follow new releases.
+
+## Publishing (once)
+
+Pushing to `main` publishes the site on GitHub Pages.
+
+1. Settings > Pages > Source: **GitHub Actions**.
+2. Settings > Pages > Custom domain: `rosace-mtg.com`, then "Enforce HTTPS" once the certificate is ready.
+3. At the registrar, point the domain to GitHub: [records to create](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
