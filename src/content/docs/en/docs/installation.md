@@ -3,7 +3,7 @@ title: Install Rosace
 description: Download Rosace, get past the first launch warning, and stay up to date.
 ---
 
-Download the installer from the [home page](/en/#get), then open it.
+Download the installer from the [home page](../../#get), then open it.
 
 Rosace is not signed with a paid certificate. Windows and macOS do not know it, so they ask for confirmation, **only once**.
 
@@ -34,4 +34,4 @@ Every update is signed. Rosace refuses a file whose signature is wrong, and goes
 
 ## Uninstall
 
-Uninstall Rosace like any other app. The folder of your collection stays on the computer. [Where to find it](/en/docs/data/#where-is-my-collection).
+Uninstall Rosace like any other app. The folder of your collection stays on the computer. [Where to find it](../data/#where-is-my-collection).

@@ -13,11 +13,11 @@ Yes, to browse, store and change your collection. You need the internet for new 
 
 ## Can I scan my cards with Rosace?
 
-No. Scan them with ManaBox, then [import the file](/en/docs/import/).
+No. Scan them with ManaBox, then [import the file](../import/).
 
 ## Is there a phone app?
 
-Not yet. For now, you can [open your collection on your phone](/en/docs/phone/) over Wi-Fi, as long as Rosace is open on the computer.
+Not yet. For now, you can [open your collection on your phone](../phone/) over Wi-Fi, as long as Rosace is open on the computer.
 
 ## What about Linux?
 

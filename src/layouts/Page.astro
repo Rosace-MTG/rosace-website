@@ -1,6 +1,6 @@
 ---
 import '../styles/fonts.css';
-import { SITE } from '../site.mjs';
+import { BASE, SITE } from '../site.mjs';
 const { lang, title, description } = Astro.props;
 const path = lang === 'fr' ? '/' : `/${lang}/`;
 ---
@@ -13,7 +13,7 @@ const path = lang === 'fr' ? '/' : `/${lang}/`;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#120d1a" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={`${BASE}favicon.svg`} type="image/svg+xml" />
     <link rel="canonical" href={SITE + path} />
     <link rel="alternate" hreflang="fr" href={SITE + '/'} />
     <link rel="alternate" hreflang="en" href={SITE + '/en/'} />

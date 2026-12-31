@@ -30,5 +30,5 @@ Goals are guidelines, not rules.
 Open any card: the **Play it with** tab shows the cards often played with it and its combos. The **Printings** tab shows all its versions, full art and borderless included, and the ones you own.
 
 :::note
-For these suggestions, Rosace sends a few card names to EDHREC and, for combos, the decklist to Commander Spellbook. [The details](/en/docs/data/#what-leaves-your-computer).
+For these suggestions, Rosace sends a few card names to EDHREC and, for combos, the decklist to Commander Spellbook. [The details](../data/#what-leaves-your-computer).
 :::

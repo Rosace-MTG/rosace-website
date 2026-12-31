@@ -9,10 +9,10 @@ Rosace is an app for Windows and macOS. It shows your Magic collection as images
 
 ## Four steps
 
-1. **[Install Rosace](/en/docs/installation/).** Your system asks for confirmation the first time, which is expected.
-2. **[Import your collection](/en/docs/import/).** A CSV export from ManaBox or Moxfield is all it takes. Images and prices come on their own.
-3. **[Store your cards](/en/docs/locations/).** With ManaBox, your binders become locations as soon as you import.
-4. **[Create a deck](/en/docs/decks/).** Paste a list, or start from scratch: Rosace tells you what you have and what you are missing.
+1. **[Install Rosace](../installation/).** Your system asks for confirmation the first time, which is expected.
+2. **[Import your collection](../import/).** A CSV export from ManaBox or Moxfield is all it takes. Images and prices come on their own.
+3. **[Store your cards](../locations/).** With ManaBox, your binders become locations as soon as you import.
+4. **[Create a deck](../decks/).** Paste a list, or start from scratch: Rosace tells you what you have and what you are missing.
 
 ## Find your way around
 

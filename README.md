@@ -27,5 +27,5 @@ The download buttons link to the installers of the latest release, read from Git
 Pushing to `main` publishes the site on GitHub Pages.
 
 1. Settings > Pages > Source: **GitHub Actions**.
-2. Settings > Pages > Custom domain: `rosace-mtg.com`, then "Enforce HTTPS" once the certificate is ready.
+2. Settings > Pages > Custom domain: `rosace-mtg.com`, then "Enforce HTTPS" once the certificate is ready. Then run the "Site" workflow again: without the domain, the site is served from a folder (`/rosace-website/`), and it is built for one or the other.
 3. At the registrar, point the domain to GitHub: [records to create](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).

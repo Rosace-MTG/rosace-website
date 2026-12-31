@@ -9,10 +9,10 @@ Rosace est une application pour Windows et macOS. Elle montre ta collection Magi
 
 ## En quatre étapes
 
-1. **[Installe Rosace](/docs/installation/).** Ton système demande une confirmation au premier lancement, c’est normal.
-2. **[Importe ta collection](/docs/import/).** Un export CSV de ManaBox ou de Moxfield suffit. Les images et les prix arrivent tout seuls.
-3. **[Range tes cartes](/docs/locations/).** Avec ManaBox, tes classeurs deviennent des emplacements dès l’import.
-4. **[Crée un deck](/docs/decks/).** Colle une liste, ou pars de zéro : Rosace te dit ce que tu as et ce qu’il te manque.
+1. **[Installe Rosace](../installation/).** Ton système demande une confirmation au premier lancement, c’est normal.
+2. **[Importe ta collection](../import/).** Un export CSV de ManaBox ou de Moxfield suffit. Les images et les prix arrivent tout seuls.
+3. **[Range tes cartes](../locations/).** Avec ManaBox, tes classeurs deviennent des emplacements dès l’import.
+4. **[Crée un deck](../decks/).** Colle une liste, ou pars de zéro : Rosace te dit ce que tu as et ce qu’il te manque.
 
 ## Se repérer dans l’application
 

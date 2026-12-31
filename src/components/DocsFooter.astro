@@ -1,9 +1,10 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
 import { home } from '../i18n.mjs';
+import { BASE } from '../site.mjs';
 const lang = Astro.currentLocale === 'en' ? 'en' : 'fr',
   t = home[lang].foot,
-  root = lang === 'fr' ? '/' : '/en/';
+  root = lang === 'fr' ? BASE : `${BASE}en/`;
 ---
 
 <Default />

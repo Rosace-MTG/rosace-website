@@ -4,15 +4,15 @@ import Page from '../layouts/Page.astro';
 import Glass from './Glass.astro';
 import Mark from './Mark.astro';
 import { home } from '../i18n.mjs';
-import { REPO } from '../site.mjs';
+import { BASE, REPO } from '../site.mjs';
 import { band, colorShares, rose } from '../lib/glass.js';
 import { latestRelease } from '../lib/release.mjs';
 import '../styles/home.css';
 
 const { lang } = Astro.props;
 const t = home[lang],
-  root = lang === 'fr' ? '/' : `/${lang}/`,
-  other = lang === 'fr' ? ['/en/', 'en'] : ['/', 'fr'],
+  root = lang === 'fr' ? BASE : `${BASE}${lang}/`,
+  other = lang === 'fr' ? [`${BASE}en/`, 'en'] : [BASE, 'fr'],
   fill = (text, v) => text.replace('{0}', v),
   github = `https://github.com/${REPO}`;
 const release = await latestRelease();

@@ -26,7 +26,7 @@ The **Build** tab shows cards on the left and the deck on the right, with its ma
 
 ![The Build tab: cards on the left, the deck and its mana curve on the right](../../../../assets/app/en/build.webp)
 
-You can search in **My collection**, in **All cards** of Magic, or ask for **[Suggestions](/en/docs/suggestions/)**.
+You can search in **My collection**, in **All cards** of Magic, or ask for **[Suggestions](../suggestions/)**.
 
 A deck has three zones: the deck itself, the **sideboard**, and the **maybeboard**, which does not count towards the total. It keeps ideas at hand.
 
@@ -34,7 +34,7 @@ A deck has three zones: the deck itself, the **sideboard**, and the **maybeboard
 
 The **To move** tab lists the cards to pull, box by box.
 
-1. Go from box to box and tick what you pull. [Your phone](/en/docs/phone/) is handy for that.
+1. Go from box to box and tick what you pull. [Your phone](../phone/) is handy for that.
 2. Click **Assemble the deck with the ticked ones**.
 
 Rosace remembers where each card came from. When you take the deck apart, it can put everything back.

@@ -1,13 +1,14 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import { REPO, SITE } from './src/site.mjs';
+import { BASE, REPO, SITE } from './src/site.mjs';
 
 const page = (slug, fr, en) => ({ slug: 'docs/' + slug, label: fr, translations: { en } });
 
 export default defineConfig({
   site: SITE,
+  base: BASE,
   trailingSlash: 'always',
-  redirects: { '/docs/': '/docs/start/', '/en/docs/': '/en/docs/start/' },
+  redirects: { '/docs/': `${BASE}docs/start/`, '/en/docs/': `${BASE}en/docs/start/` },
   integrations: [
     starlight({
       title: 'Rosace',

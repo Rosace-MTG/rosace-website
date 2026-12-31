@@ -30,5 +30,5 @@ Les objectifs sont des repères, pas des règles.
 Ouvre n’importe quelle carte : l’onglet **À jouer avec** montre les cartes souvent jouées avec elle et ses combos. L’onglet **Impressions** montre toutes ses versions, pleine illustration ou sans bordure comprises, et celles que tu possèdes.
 
 :::note
-Pour ces suggestions, Rosace envoie quelques noms de cartes à EDHREC et, pour les combos, la liste du deck à Commander Spellbook. [Le détail](/docs/data/#ce-qui-sort-de-ton-ordinateur).
+Pour ces suggestions, Rosace envoie quelques noms de cartes à EDHREC et, pour les combos, la liste du deck à Commander Spellbook. [Le détail](../data/#ce-qui-sort-de-ton-ordinateur).
 :::

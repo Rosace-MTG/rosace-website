@@ -15,7 +15,7 @@ GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis
 
 ## Vie privée
 
-Ce site ne dépose aucun cookie et ne mesure pas l’audience. L’hébergeur reçoit l’adresse IP des visiteurs, comme pour tout site web. Pour l’application, lis [Données et vie privée](/docs/data/).
+Ce site ne dépose aucun cookie et ne mesure pas l’audience. L’hébergeur reçoit l’adresse IP des visiteurs, comme pour tout site web. Pour l’application, lis [Données et vie privée](../docs/data/).
 
 ## Magic: The Gathering
 

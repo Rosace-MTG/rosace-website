@@ -26,7 +26,7 @@ L’onglet **Construire** montre les cartes à gauche et le deck à droite, avec
 
 ![L’onglet Construire : les cartes à gauche, le deck et sa courbe de mana à droite](../../../assets/app/fr/build.webp)
 
-Tu peux chercher dans **Ma collection**, dans **Toutes les cartes** de Magic, ou demander des **[Suggestions](/docs/suggestions/)**.
+Tu peux chercher dans **Ma collection**, dans **Toutes les cartes** de Magic, ou demander des **[Suggestions](../suggestions/)**.
 
 Un deck a trois zones : le deck lui-même, la **réserve**, et les cartes **envisagées**, qui ne comptent pas dans le total. Elles servent à garder une idée sous la main.
 
@@ -34,7 +34,7 @@ Un deck a trois zones : le deck lui-même, la **réserve**, et les cartes **envi
 
 L’onglet **À déplacer** liste les cartes à sortir, boîte par boîte.
 
-1. Va de boîte en boîte et coche ce que tu sors. [Ton téléphone](/docs/phone/) est pratique pour ça.
+1. Va de boîte en boîte et coche ce que tu sors. [Ton téléphone](../phone/) est pratique pour ça.
 2. Clique sur **Monter le deck avec les cochées**.
 
 Rosace note d’où vient chaque carte. Quand tu démontes le deck, l’application peut tout remettre à sa place.

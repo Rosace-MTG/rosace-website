@@ -3,7 +3,7 @@ title: Installer Rosace
 description: Télécharger Rosace, passer l’avertissement du premier lancement, et rester à jour.
 ---
 
-Télécharge l’installeur depuis la [page d’accueil](/#get), puis ouvre-le.
+Télécharge l’installeur depuis la [page d’accueil](../../#get), puis ouvre-le.
 
 Rosace n’est pas signée avec un certificat payant. Windows et macOS ne la connaissent donc pas et demandent une confirmation, **une seule fois**.
 
@@ -34,4 +34,4 @@ Chaque mise à jour est signée. Rosace refuse un fichier dont la signature est 
 
 ## Désinstaller
 
-Désinstalle Rosace comme n’importe quelle application. Le dossier de ta collection reste sur l’ordinateur. [Où il se trouve](/docs/data/#où-est-ma-collection-).
+Désinstalle Rosace comme n’importe quelle application. Le dossier de ta collection reste sur l’ordinateur. [Où il se trouve](../data/#où-est-ma-collection-).
