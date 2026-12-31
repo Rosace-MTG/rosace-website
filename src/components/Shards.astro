@@ -1,0 +1,39 @@
+---
+/* The glass of a pane: two colors, three pieces each, and the lead between them. The pieces fit without a gap;
+   motion.js brings them in. Points are in % of the pane; each piece only takes the box it needs. */
+const { n, plain } = Astro.props;
+const flip = n % 2 ? 1 : -1,
+  y1 = 33 + flip * 5,
+  y2 = 68 - flip * 4,
+  over = 0.4, // pieces overlap a little: no hairline between them
+  X = 'var(--cut)';
+/* x is 0 (the edge) or 1 (the seam) of its side */
+const left = [
+    [0, y1 - 4, y1 + 4],
+    [1, y2 + 5, y2 - 5],
+    [2, 100, 100],
+  ],
+  pieces = [];
+for (const side of ['a', 'b']) {
+  let [p, q] = [0, 0];
+  for (const [i, l, r] of side === 'a' ? left : left.map(([i, l, r]) => [i, i < 2 ? l - flip * 9 : 100, i < 2 ? r - flip * 9 : 100])) {
+    const top = Math.min(p, q) - over,
+      bottom = Math.max(l, r) + over,
+      h = bottom - top,
+      at = y => (((y - top) / h) * 100).toFixed(2) + '%';
+    // The seam leans: from cut + 2% at the top to cut - 2% at the bottom
+    const lean = y => (2 - y * 0.04).toFixed(2);
+    pieces.push({
+      side,
+      style: `top:${top}%;height:${h}%;--p:${at(p - over)};--q:${at(q - over)};--l:${at(l + over)};--r:${at(r + over)};--st:${lean(side === 'a' ? q : p)};--sb:${lean(side === 'a' ? r : l)}`,
+      from: [side === 'a' ? -1 : 1, i - 1, i],
+    });
+    [p, q] = [l, r];
+  }
+}
+---
+
+<div class:list={['shards', { plain }]} aria-hidden="true">
+  {pieces.map(p => <i class={p.side} style={p.style} data-from={p.from.join()} />)}
+  {!plain && <b />}
+</div>

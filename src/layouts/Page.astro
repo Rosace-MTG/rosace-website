@@ -11,6 +11,11 @@ const path = lang === 'fr' ? '/' : `/${lang}/`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <script is:inline>
+      // The page is staged only if it can move and there is room for it
+      if (matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 620px)').matches)
+        document.documentElement.classList.add('moves');
+    </script>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#120d1a" />
     <link rel="icon" href={`${BASE}favicon.svg`} type="image/svg+xml" />

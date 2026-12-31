@@ -1,5 +1,5 @@
 /* Type a name: the box that holds the card opens and the card comes out of it. */
-import { $, $$, calm, cards, esc, face, fill, GLASS, plain, places, plural, text, wait, whenSeen } from './kit.js';
+import { $, $$, calm, cards, entrance, esc, face, fill, GLASS, plain, places, plural, text, wait, whenSeen } from './kit.js';
 
 const box = $('#find'),
   input = $('input', box),
@@ -108,4 +108,9 @@ addEventListener('keydown', e => {
     input.select();
   }
 });
-whenSeen(box, () => input.value || document.activeElement === input || type(text.find.queries[0]));
+const demo = () => input.value || document.activeElement === input || type(text.find.queries[0]);
+entrance($('.shelf', box));
+/* The card of the first screen falls into its box (see motion.js), then the search finds it. */
+if (document.documentElement.classList.contains('moves'))
+  addEventListener('landed', () => setTimeout(demo, 650), { once: true });
+else whenSeen(box, demo);

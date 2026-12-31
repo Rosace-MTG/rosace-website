@@ -1,0 +1,8 @@
+---
+// A title whose letters light up one after the other. Screen readers get the plain text.
+const { text } = Astro.props;
+let i = 0;
+const words = text.split(' ').map(w => [...w].map(c => [c, i++]));
+---
+
+<span class="sr">{text}</span><span class="lit" aria-hidden="true" set:html={words.map(w => `<span>${w.map(([c, n]) => `<i style="--i:${n};--g:var(--g${n % 5})">${c}</i>`).join('')}</span>`).join(' ')} />

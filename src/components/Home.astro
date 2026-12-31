@@ -3,6 +3,8 @@ import { getImage } from 'astro:assets';
 import Page from '../layouts/Page.astro';
 import Glass from './Glass.astro';
 import Mark from './Mark.astro';
+import Lit from './Lit.astro';
+import Shards from './Shards.astro';
 import Find from './demos/Find.astro';
 import Build from './demos/Build.astro';
 import Buy from './demos/Buy.astro';
@@ -13,10 +15,11 @@ import cards from '../data/cards.json';
 import { demos } from '../demos/text.mjs';
 import { home } from '../i18n.mjs';
 import { BASE, REPO } from '../site.mjs';
-import { band, colorShares, light, rose } from '../lib/glass.js';
+import { colorShares, light, rose } from '../lib/glass.js';
 import { latestRelease } from '../lib/release.mjs';
 import '../styles/home.css';
 import '../styles/demos.css';
+import '../styles/motion.css';
 
 const { lang } = Astro.props;
 const t = home[lang],
@@ -63,10 +66,12 @@ const systems = [
   </header>
 
   <main>
+    <div class="stage">
     <section class="hero">
       <div class="cast" aria-hidden="true"><i class="on" style={`background:${light(colorShares([]))}`}></i><i></i></div>
+      <i class="halo" aria-hidden="true" style={`background:${light(colorShares([]))}`}></i>
       <div class="say">
-        <h1>{t.hero.title}</h1>
+        <h1><Lit text={t.hero.title} /></h1>
         <p>{t.hero.text}</p>
         <div class="acts">
           <a
@@ -96,11 +101,16 @@ const systems = [
         <p class="hint">{t.hero.hint}</p>
       </div>
     </section>
+    </div>
+    <div class="travel" aria-hidden="true" hidden>
+      <div><img src={data.cards.find(c => c.id === 'arcbound-whelp').big} width="480" height="670" alt="" /><i><Mark /></i></div>
+    </div>
 
     <div class="nave">
       <section class="pane blue">
+        <Shards n={1} />
         <div class="say">
-          <h2>{t.find.title}</h2>
+          <h2><Lit text={t.find.title} /></h2>
           {t.find.text.map(p => <p>{p}</p>)}
           <a class="more" href={root + t.find.link[1]}>{t.find.link[0]}</a>
         </div>
@@ -108,8 +118,9 @@ const systems = [
       </section>
 
       <section class="pane violet">
+        <Shards n={2} />
         <div class="say">
-          <h2>{t.build.title}</h2>
+          <h2><Lit text={t.build.title} /></h2>
           {t.build.text.map(p => <p>{p}</p>)}
           <a class="more" href={root + t.build.link[1]}>{t.build.link[0]}</a>
         </div>
@@ -117,8 +128,9 @@ const systems = [
       </section>
 
       <section class="pane red">
+        <Shards n={3} />
         <div class="say">
-          <h2>{t.buy.title}</h2>
+          <h2><Lit text={t.buy.title} /></h2>
           {t.buy.text.map(p => <p>{p}</p>)}
           <a class="more" href={root + t.buy.link[1]}>{t.buy.link[0]}</a>
         </div>
@@ -126,8 +138,9 @@ const systems = [
       </section>
 
       <section class="pane amber">
+        <Shards n={4} />
         <div class="say">
-          <h2>{t.worth.title}</h2>
+          <h2><Lit text={t.worth.title} /></h2>
           {t.worth.text.map(p => <p>{p}</p>)}
           <a class="more" href={root + t.worth.link[1]}>{t.worth.link[0]}</a>
         </div>
@@ -135,8 +148,9 @@ const systems = [
       </section>
 
       <section class="pane milk wide">
+        <Shards n={5} plain />
         <div class="say">
-          <h2>{t.start.title}</h2>
+          <h2><Lit text={t.start.title} /></h2>
           <ol>{t.start.steps.map(([verb, rest]) => <li><b>{verb}</b> {rest}</li>)}</ol>
           <a class="more" href={root + t.start.link[1]}>{t.start.link[0]}</a>
         </div>
@@ -144,8 +158,9 @@ const systems = [
       </section>
 
       <section class="pane green">
+        <Shards n={6} />
         <div class="say">
-          <h2>{t.phone.title}</h2>
+          <h2><Lit text={t.phone.title} /></h2>
           {t.phone.text.map(p => <p>{p}</p>)}
           <a class="more" href={root + t.phone.link[1]}>{t.phone.link[0]}</a>
         </div>
@@ -154,7 +169,7 @@ const systems = [
     </div>
 
     <section class="own">
-      <h2>{t.own.title}</h2>
+      <h2><Lit text={t.own.title} /></h2>
       <div>
         <p>{t.own.text}</p>
         <a class="more" href={root + t.own.link[1]}>{t.own.link[0]}</a>
@@ -162,9 +177,9 @@ const systems = [
     </section>
 
     <section class="get" id="get">
-      <Fragment set:html={band(colorShares([]), 'get')} />
-      <div class="in">
-        <h2>{t.get.title}</h2>
+      <div class="last" aria-hidden="true" set:html={rose(colorShares([]))} />
+            <div class="in">
+        <h2><Lit text={t.get.title} /></h2>
         <div class="systems">
           {
             systems.map(([k, [name, detail]]) => (
@@ -199,4 +214,5 @@ const systems = [
 </Page>
 <script>
   import '../demos/rose.js';
+  import '../demos/motion.js';
 </script>

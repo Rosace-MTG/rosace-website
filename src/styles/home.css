@@ -153,14 +153,33 @@ footer nav a:hover {
   width: min(100%, 72svh, 720px);
 }
 .rose {
+  position: relative;
   width: 100%;
   aspect-ratio: 1;
+}
+.rose > .ring {
+  position: absolute;
+  width: calc(100% * var(--r) * var(--m));
+  aspect-ratio: 1;
+  left: calc(50% - 50% * var(--r) * var(--m));
+  top: calc(50% - 50% * var(--r) * var(--m));
+  transform: scale(calc(1 / var(--m)));
+}
+.rose > i {
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
+  background: var(--lead);
   box-shadow: 0 0 140px -30px #6b3fa0;
+}
+.ring svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 /* On arrival the window is put together: each piece of glass comes from a little further out and sets in its lead,
    from the heart to the rim. --x --y --a --t come from glass.js. */
-.build g g > * {
+.build g > * {
   transform-box: fill-box;
   transform-origin: center;
   animation: set 0.75s cubic-bezier(0.2, 0.85, 0.3, 1) calc(var(--t) + 150ms) backwards;
@@ -254,17 +273,14 @@ footer nav a:hover {
   align-items: center;
   padding: calc(var(--slant) + clamp(44px, 6vw, 96px)) var(--gut);
   margin-top: calc(var(--came) - var(--slant));
-  background: linear-gradient(
-    94deg,
-    var(--a) calc(var(--cut) - var(--came) / 2),
-    var(--lead) calc(var(--cut) - var(--came) / 2) calc(var(--cut) + var(--came) / 2),
-    var(--b) calc(var(--cut) + var(--came) / 2)
-  );
+  isolation: isolate;
+  background: var(--lead);
   clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 calc(100% - var(--slant)));
 }
 /* The sun goes across each pane as the page scrolls */
 @supports (animation-timeline: view()) {
-  .pane::before {
+  .pane::after {
+    z-index: -1;
     content: '';
     position: absolute;
     inset: -10% auto -10% 0;
@@ -327,7 +343,6 @@ footer nav a:hover {
 }
 .wide {
   grid-template-columns: minmax(0, 1fr);
-  background: var(--a);
 }
 .wide .say {
   justify-items: stretch;
@@ -365,9 +380,18 @@ footer nav a:hover {
 }
 
 /* Download */
-.get .glass {
-  width: 100%;
-  height: clamp(90px, 13vw, 200px);
+.get {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  overflow: clip;
+}
+.get .last {
+  order: 1;
+  width: min(100%, 560px);
+  padding-right: var(--gut);
+  justify-self: end;
 }
 .get .in {
   display: grid;
@@ -420,7 +444,8 @@ footer p {
 @media (max-width: 860px) {
   .hero,
   .pane,
-  .own {
+  .own,
+  .get {
     grid-template-columns: minmax(0, 1fr);
   }
   .cast i {
@@ -436,8 +461,10 @@ footer p {
   #rose {
     width: min(100%, 460px);
   }
-  .pane {
-    background: var(--a);
+  .get .last {
+    width: 74%;
+    padding: 0 0 48px;
+    justify-self: center;
   }
   .wide ol {
     grid-template-columns: minmax(0, 1fr);

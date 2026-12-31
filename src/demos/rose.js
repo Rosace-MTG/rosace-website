@@ -1,8 +1,9 @@
 /* The rose window of the first screen: its colors can be changed, and the light it throws follows. */
-import { light, rose } from '../lib/glass.js';
-import { $, $$, calm, tween } from './kit.js';
+import { light, rings } from '../lib/glass.js';
+import { $, $$, calm, EASE, tween } from './kit.js';
 
-const box = $('#rose'),
+const layers = $$('#rose .ring'),
+  halo = $('.halo'),
   lights = $$('.cast i'),
   buttons = $$('.mana button'),
   isOn = b => b.getAttribute('aria-pressed') === 'true';
@@ -16,11 +17,17 @@ function turnTo(on) {
   stop();
   stop = tween(850, t => {
     shares = to.map(([k, v], i) => [k, from[i][1] + (v - from[i][1]) * t]);
-    box.innerHTML = rose(
+    rings(
       shares.filter(x => x[1] > 0.002),
       { cut },
-    );
+    ).forEach((svg, i) => (layers[i].innerHTML = svg));
   });
+  // A wave from the heart to the rim
+  if (!calm)
+    layers.toReversed().forEach((l, i) =>
+      l.animate([{ scale: 1 }, { scale: 1.05 + i * 0.012 }, { scale: 1 }], { duration: 520, delay: i * 45, easing: EASE }),
+    );
+  halo.style.background = light(to.filter(x => x[1]));
   // The other layer takes the new colors, then comes through
   const [shown, next] = lights[0].classList.contains('on') ? lights : lights.toReversed();
   next.style.background = light(to.filter(x => x[1]));

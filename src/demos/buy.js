@@ -1,5 +1,5 @@
 /* One shopping list for several decks. */
-import { $, $$, calm, cards, count, esc, face, fill, flip, fly, money, plural, text, wait } from './kit.js';
+import { $, $$, burst, calm, cards, count, EASE, entrance, esc, face, fill, flip, fly, money, plural, text, wait } from './kit.js';
 
 const t = text.buy,
   box = $('#buy'),
@@ -120,6 +120,7 @@ got.addEventListener('click', async () => {
   for (const x of items) for (const d of x.for) delete decks[d][x.id];
   ticked.clear();
   draw();
+  if (Object.values(decks).every(d => !sizeOf(d))) burst(list);
 });
 addEventListener('deck', e => {
   for (const id of chosen) delete decks.adeliz[id];
@@ -128,3 +129,21 @@ addEventListener('deck', e => {
   draw();
 });
 draw();
+/* The three decks pour what they lack into one list. */
+entrance(box, () => {
+  const em = $('em', sum),
+    total = +em.dataset.v;
+  em.dataset.v = 0;
+  count(em, total, v => fill(t.about, money(v)), 1300);
+  $$('li', list).forEach((li, i) => {
+    const d = wanted()[i].for[0],
+      from = $(`[data-deck="${d}"]`, box).getBoundingClientRect(),
+      r = li.getBoundingClientRect();
+    li.animate([{ opacity: 0, transform: `translate(${(from.left - r.left) * 0.6}px, ${from.bottom - r.top}px) scale(0.7)` }, { opacity: 1, offset: 0.4 }, {}], {
+      duration: 700,
+      delay: 100 + i * 85,
+      easing: EASE,
+      fill: 'backwards',
+    });
+  });
+});

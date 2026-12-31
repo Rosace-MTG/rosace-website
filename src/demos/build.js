@@ -1,5 +1,5 @@
 /* A deck that lacks nine cards: pick them, and the curve and the roles follow. */
-import { $, $$, calm, cards, esc, face, fill, flip, fly, money, places, plural, text } from './kit.js';
+import { $, $$, burst, calm, cards, EASE, entrance, esc, face, fill, flip, fly, money, places, plural, text } from './kit.js';
 
 const t = text.build,
   box = $('#build'),
@@ -84,6 +84,7 @@ function add(id, from) {
   }
   numbers();
   tell();
+  if (picked.length === TOTAL - START) burst(deck);
   // The keyboard goes on with the next card
   if (document.activeElement === document.body) $('button', hand)?.focus({ preventScroll: true });
 }
@@ -161,3 +162,14 @@ hand.addEventListener('click', e => {
 
 draw();
 numbers();
+/* The suggestions are dealt, the curve rises. */
+entrance(box, () => {
+  const from = deck.getBoundingClientRect();
+  $$('button', hand).forEach((b, i) => {
+    const r = b.getBoundingClientRect();
+    b.animate(
+      [{ opacity: 0, transform: `translate(${from.left - r.left}px, ${from.top + 80 - r.top}px) rotate(${24 - i * 9}deg) scale(0.6)` }, { opacity: 1, offset: 0.3 }, {}],
+      { duration: 750, delay: 120 + i * 95, easing: EASE, fill: 'backwards' },
+    );
+  });
+});

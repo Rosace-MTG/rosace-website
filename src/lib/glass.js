@@ -89,11 +89,22 @@ export function band(shares, seed) {
   return `<svg class="glass" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><g stroke="${LEAD}" stroke-width="4">${panes.join('')}</g></svg>`;
 }
 
+/* The rings, from the rim to the heart: radius of what each one draws, and how many times larger than needed it is
+   drawn: the deeper a ring, the closer the camera will see it (see motion.js). */
+const RINGS = [
+  [200, 1],
+  [188, 1.5],
+  [138, 2],
+  [126, 2.5],
+  [62, 4],
+  [30, 7],
+];
+
 /* A rose window: each color takes its share of the circle.
    cut:   the shares that decide how many pieces each color is cut into, when they differ from the ones drawn:
           the glass keeps its pieces while the shares move
    build: each piece gets what it takes to come and fit into place, from the heart outwards (see .rose in home.css) */
-export function rose(shares, { cut = shares, build = false } = {}) {
+export function rings(shares, { cut = shares, build = false } = {}) {
   const R = 200,
     xy = (r, a) => {
       const t = ((a - 90) * Math.PI) / 180;
@@ -109,50 +120,61 @@ export function rose(shares, { cut = shares, build = false } = {}) {
       return `M${pt(r, a)}A${r},${r} 0 0 1 ${pt(r, m)}A${r},${r} 0 0 1 ${pt(r, b)}L${pt(s, b)}A${s},${s} 0 0 0 ${pt(s, m)}A${s},${s} 0 0 0 ${pt(s, a)}Z`;
     };
   let a = 0;
-  const sectors = shares.map(([k, v]) => {
+  const out = Array.from({ length: 5 }, () => []); // from the rim to the heart
+  for (const [k, v] of shares) {
     const size = v * 360,
       full = (cut.find(x => x[0] === k)?.[1] ?? v) * 360,
       rnd = random('rose' + k), // the same glass for a color, whatever the others do
       way = random('way' + k), // apart, so that building it does not change its tints
-      part = [],
       // Where a piece comes from: further out, a little turned
       from = (r, m) => {
         if (!build) return '';
         const [x, y] = xy(46 + r * 0.32, m);
         return ` style="--x:${(x - R).toFixed()}px;--y:${(y - R).toFixed()}px;--a:${((way() - 0.5) * 90).toFixed()}deg;--t:${Math.round(r * 4.2 + way() * 160)}ms"`;
       },
-      path = (d, fill, r, m) => part.push(`<path d="${d}" fill="${fill}"${from(r, m)}/>`),
+      path = (ring, d, fill, r, m) => out[ring].push(`<path d="${d}" fill="${fill}"${from(r, m)}/>`),
       split = (at, f) => {
         const n = Math.max(1, Math.round(full / at)),
           w = size / n;
         for (let i = 0; i < n; i++) f(a + w * i, w, a + w * (i + 0.5));
       };
-    split(6, (b, w, m) => path(ring(186, 197, b, b + w), tint(rnd, k, 0.34), 197, m));
+    split(6, (b, w, m) => path(0, ring(186, 197, b, b + w), tint(rnd, k, 0.34), 197, m));
     split(18, (b, w, m) => {
       const r = Math.min(20, ((161 * w * Math.PI) / 360) * 0.9),
         [x, y] = pt(161, m).split(','),
         eye = (q, fill) =>
-          part.push(`<circle cx="${x}" cy="${y}" r="${q.toFixed(1)}" fill="${fill}"${from(172, m)}/>`),
+          out[1].push(`<circle cx="${x}" cy="${y}" r="${q.toFixed(1)}" fill="${fill}"${from(172, m)}/>`),
         heart = rnd() > 0.5 ? AMBER : MILK;
-      path(ring(136, 186, b, b + w), mix(tint(rnd, k, 0.1), LEAD, 0.45), 160, m);
+      path(1, ring(136, 186, b, b + w), mix(tint(rnd, k, 0.1), LEAD, 0.45), 160, m);
       eye(r, tint(rnd, k));
       if (r > 7) eye(r * 0.45, heart);
     });
-    split(9, (b, w, m) => path(ring(124, 136, b, b + w), tint(rnd, k, 0.3), 130, m));
+    split(9, (b, w, m) => path(2, ring(124, 136, b, b + w), tint(rnd, k, 0.3), 130, m));
     split(36, (b, w, m) => {
       const h = Math.min(w, 60),
         petal = (r, s, t) =>
           `M${pt(r, m - h * s)}Q${pt(t * 0.8, m - h * s * 1.45)} ${pt(t, m)}Q${pt(t * 0.8, m + h * s * 1.45)} ${pt(r, m + h * s)}Z`;
-      path(ring(60, 124, b, b + w), mix(tint(rnd, k, 0.08), LEAD, 0.42), 80, m);
-      path(petal(60, 0.4, 121), tint(rnd, k, 0.14), 100, m);
-      path(petal(60, 0.18, 98), mix(GLASS[k], '#ffffff', 0.45), 110, m);
-      path(ring(27, 60, b, b + w), tint(rnd, k, 0.22), 40, m);
+      path(3, ring(60, 124, b, b + w), mix(tint(rnd, k, 0.08), LEAD, 0.42), 80, m);
+      path(3, petal(60, 0.4, 121), tint(rnd, k, 0.14), 100, m);
+      path(3, petal(60, 0.18, 98), mix(GLASS[k], '#ffffff', 0.45), 110, m);
+      path(4, ring(27, 60, b, b + w), tint(rnd, k, 0.22), 40, m);
     });
     a += size;
-    return `<g>${part.join('')}</g>`;
-  });
-  return `<svg class="rose${build ? ' build' : ''}" viewBox="0 0 400 400" aria-hidden="true"><g stroke="${LEAD}" stroke-width="3.2" stroke-linejoin="round"><circle cx="200" cy="200" r="198" fill="${LEAD}"/>${sectors.join('')}<circle cx="200" cy="200" r="27" fill="${AMBER}"/><rect x="190" y="186" width="20" height="28" rx="2.5" fill="${MILK}"/></g></svg>`;
+  }
+  const svg = (x, i = 5) =>
+    `<svg${build ? ' class="build"' : ''} viewBox="${R - RINGS[i][0]} ${R - RINGS[i][0]} ${2 * RINGS[i][0]} ${2 * RINGS[i][0]}" aria-hidden="true"><g stroke="${LEAD}" stroke-width="3.2" stroke-linejoin="round">${x}</g></svg>`;
+  return [
+    ...out.map((x, i) => svg(x.join(''), i)),
+    svg(
+      `<circle cx="200" cy="200" r="27" fill="${AMBER}"/><rect class="seed" x="190" y="186" width="20" height="28" rx="2.5" fill="${MILK}"/>`,
+    ),
+  ];
 }
+/* The whole window, each ring in its own layer: they can turn and come closer one by one. */
+export const rose = (shares, options) =>
+  `<div class="rose"><i></i>${rings(shares, options)
+    .map((x, i) => `<div class="ring" style="--r:${RINGS[i][0] / 200};--m:${RINGS[i][1]}">${x}</div>`)
+    .join('')}</div>`;
 
 /* The same shares as light: what the window throws on the floor. */
 export function light(shares) {

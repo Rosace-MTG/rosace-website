@@ -16,6 +16,7 @@ Requires Node 22.23.4 or later.
 | `src/content/docs/docs/`                           | The guide in French; `src/content/docs/en/docs/` holds the same files in English |
 | `src/assets/app/`                                  | Screenshots of the app, in both languages                                        |
 | `src/demos/`, `src/components/demos/`              | The demos of the home page; `src/demos/text.mjs` holds their texts               |
+| `src/demos/motion.js`, `src/styles/motion.css`     | What moves with the scroll; off for those who ask for less motion                |
 | `src/data/cards.json`, `src/assets/cards/`         | Their cards: names, places, prices of 31 December 2026, pictures from Scryfall   |
 | `src/lib/glass.js`                                 | Stained glass, from `app/public/glass.js` in the app; its rose can be animated   |
 | `src/lib/qr.js`                                    | QR codes, copied from `app/public/qr.js` in the app                              |
