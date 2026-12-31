@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import { demos } from '../../demos/text.mjs';
+const { lang, src, alt } = Astro.props,
+  t = demos[lang].start;
+---
+
+<div class="import" id="start">
+  <button type="button" class="file" draggable="true" title={t.again}>
+    <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M3 3h23l11 11v33H3z" /><path d="M26 3v11h11M10 24h20M10 31h20M10 38h20M17 20v22" /></svg>
+    <span><b>{t.file}</b><small>{t.from}</small></span>
+  </button>
+  <div class="screen">
+    <div class="inner">
+      <Image src={src} alt={alt} widths={[640, 1000, 1700, 2700]} sizes="(max-width: 860px) 160vw, 92vw" />
+      <div class="cover" hidden aria-hidden="true">
+        <div class="slats">{Array.from({ length: 14 }, (_, i) => <i style={`--i:${i}`} />)}</div>
+        <i class="bar"></i>
+        <div class="tiles">{Array.from({ length: 12 }, (_, i) => <i style={`--i:${i}`} />)}</div>
+        <i class="menu"></i>
+      </div>
+    </div>
+    <p class="drop" hidden aria-hidden="true">{t.drop}</p>
+  </div>
+</div>
+<script>
+  import '../../demos/start.js';
+</script>

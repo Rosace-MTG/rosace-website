@@ -1,0 +1,35 @@
+---
+import { demos } from '../../demos/text.mjs';
+const { lang } = Astro.props,
+  t = demos[lang].build;
+---
+
+<div class="demo builder" id="build">
+  <div class="pick">
+    <div class="roles" role="group" aria-label={t.roles}>
+      {
+        ['mana', 'lands', 'draw'].map((r, i) => (
+          <button type="button" data-role={r} aria-pressed={String(!i)}>
+            <span>{t[r]}</span>
+            <i>
+              <i />
+            </i>
+            <b />
+          </button>
+        ))
+      }
+    </div>
+    <div class="hand"></div>
+    <p class="hint">{t.hint}</p>
+  </div>
+  <div class="deck">
+    <h3>{t.deck}</h3>
+    <p class="n"></p>
+    <div class="curve" role="img" aria-label={t.curve}></div>
+    <p class="state" aria-live="polite">{t.empty}</p>
+    <ul data-empty={t.here}></ul>
+  </div>
+</div>
+<script>
+  import '../../demos/build.js';
+</script>

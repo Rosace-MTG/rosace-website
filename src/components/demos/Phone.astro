@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import { demos } from '../../demos/text.mjs';
+import { qrSvg } from '../../lib/qr.js';
+import { SITE } from '../../site.mjs';
+const { lang, shot } = Astro.props,
+  t = demos[lang].phone,
+  pages = ['cards', 'locations', 'decks', 'shop', 'stats'];
+---
+
+<div class="pocketed" id="phone">
+  <div class="scan">
+    <Fragment set:html={qrSvg(`${SITE}${lang === 'fr' ? '/' : `/${lang}/`}#phone`, t.qr)} />
+    <p>{t.scan}</p>
+  </div>
+  <div class="phone">
+    <div class="view">
+      {
+        pages.map((p, i) => (
+          <Image class:list={{ on: !i }} src={shot(`phone-${p}`)} alt={t.tabs[i]} widths={[360, 780]} sizes="340px" />
+        ))
+      }
+      <div class="tabs" role="group" aria-label={t.label}>
+        {t.tabs.map((name, i) => <button type="button" aria-label={name} aria-pressed={String(!i)} />)}
+      </div>
+    </div>
+  </div>
+  <p class="hint">{t.hint}</p>
+</div>
+<script>
+  import '../../demos/phone.js';
+</script>

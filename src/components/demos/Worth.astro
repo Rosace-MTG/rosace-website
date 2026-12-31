@@ -1,0 +1,18 @@
+---
+import { demos } from '../../demos/text.mjs';
+const { lang } = Astro.props,
+  t = demos[lang].worth;
+---
+
+<div class="demo value" id="worth">
+  <div class="about">
+    <h3 aria-live="polite"></h3>
+    <div class="which"><div class="big"></div><p><b></b><em></em></p></div>
+  </div>
+  <div class="bars" aria-hidden="true"></div>
+  <input type="range" min="1" value="1" aria-label={t.label} />
+  <p class="hint">{t.hint} {t.date}</p>
+</div>
+<script>
+  import '../../demos/worth.js';
+</script>

@@ -1,13 +1,22 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import Page from '../layouts/Page.astro';
 import Glass from './Glass.astro';
 import Mark from './Mark.astro';
+import Find from './demos/Find.astro';
+import Build from './demos/Build.astro';
+import Buy from './demos/Buy.astro';
+import Worth from './demos/Worth.astro';
+import Start from './demos/Start.astro';
+import Phone from './demos/Phone.astro';
+import cards from '../data/cards.json';
+import { demos } from '../demos/text.mjs';
 import { home } from '../i18n.mjs';
 import { BASE, REPO } from '../site.mjs';
-import { band, colorShares, rose } from '../lib/glass.js';
+import { band, colorShares, light, rose } from '../lib/glass.js';
 import { latestRelease } from '../lib/release.mjs';
 import '../styles/home.css';
+import '../styles/demos.css';
 
 const { lang } = Astro.props;
 const t = home[lang],
@@ -18,6 +27,24 @@ const t = home[lang],
 const release = await latestRelease();
 const shots = import.meta.glob('../assets/app/**/*.webp', { eager: true, import: 'default' }),
   shot = name => shots[`../assets/app/${lang}/${name}.webp`];
+/* The cards of the demos, with their pictures. French names are only searched in French. */
+const faces = import.meta.glob('../assets/cards/*.webp', { eager: true, import: 'default' }),
+  sized = async (src, width) => (await getImage({ src, width, format: 'webp', quality: 72 })).src,
+  data = {
+    text: demos[lang],
+    places: demos[lang].places,
+    cards: await Promise.all(
+      cards.map(async ({ id, name, fr, loc, eur, mv, colors }) => {
+        const src = faces[`../assets/cards/${id}.webp`];
+        return {
+          ...{ id, name, loc, eur, mv, colors },
+          ...(lang === 'fr' && fr && { fr }),
+          src: await sized(src, 240),
+          big: await sized(src, 480),
+        };
+      }),
+    ),
+  };
 const systems = [
   ['win', t.get.win],
   ['mac', t.get.mac],
@@ -37,6 +64,7 @@ const systems = [
 
   <main>
     <section class="hero">
+      <div class="cast" aria-hidden="true"><i class="on" style={`background:${light(colorShares([]))}`}></i><i></i></div>
       <div class="say">
         <h1>{t.hero.title}</h1>
         <p>{t.hero.text}</p>
@@ -53,7 +81,7 @@ const systems = [
         </div>
       </div>
       <div class="window">
-        <div id="rose" set:html={rose(colorShares([]))} />
+        <div id="rose" set:html={rose(colorShares([]), { build: true })} />
         <div class="mana" role="group" aria-label={t.hero.colors}>
           {
             Object.entries(t.hero.names).map(([k, name]) => (
@@ -76,7 +104,7 @@ const systems = [
           {t.find.text.map(p => <p>{p}</p>)}
           <a class="more" href={root + t.find.link[1]}>{t.find.link[0]}</a>
         </div>
-        <Image class="shot square" src={shot('find')} alt={t.find.alt} widths={[480, 760, 1100, 1520]} sizes="(max-width: 860px) 92vw, 48vw" />
+        <Find lang={lang} />
       </section>
 
       <section class="pane violet">
@@ -85,7 +113,7 @@ const systems = [
           {t.build.text.map(p => <p>{p}</p>)}
           <a class="more" href={root + t.build.link[1]}>{t.build.link[0]}</a>
         </div>
-        <Image class="shot landscape" style="--at: 38%" src={shot('suggest')} alt={t.build.alt} widths={[640, 1000, 1500, 2200]} sizes="(max-width: 860px) 150vw, 58vw" />
+        <Build lang={lang} />
       </section>
 
       <section class="pane red">
@@ -94,7 +122,7 @@ const systems = [
           {t.buy.text.map(p => <p>{p}</p>)}
           <a class="more" href={root + t.buy.link[1]}>{t.buy.link[0]}</a>
         </div>
-        <Image class="shot landscape" style="--at: 36%" src={shot('shop')} alt={t.buy.alt} widths={[640, 1000, 1500, 2200]} sizes="(max-width: 860px) 150vw, 58vw" />
+        <Buy lang={lang} />
       </section>
 
       <section class="pane amber">
@@ -103,7 +131,7 @@ const systems = [
           {t.worth.text.map(p => <p>{p}</p>)}
           <a class="more" href={root + t.worth.link[1]}>{t.worth.link[0]}</a>
         </div>
-        <Image class="shot landscape" style="--at: 44%" src={shot('stats')} alt={t.worth.alt} widths={[640, 1000, 1500, 2200]} sizes="(max-width: 860px) 150vw, 58vw" />
+        <Worth lang={lang} />
       </section>
 
       <section class="pane milk wide">
@@ -112,7 +140,7 @@ const systems = [
           <ol>{t.start.steps.map(([verb, rest]) => <li><b>{verb}</b> {rest}</li>)}</ol>
           <a class="more" href={root + t.start.link[1]}>{t.start.link[0]}</a>
         </div>
-        <Image class="shot landscape" style="--at: 36%" src={shot('cards')} alt={t.start.alt} widths={[640, 1000, 1700, 2700]} sizes="(max-width: 860px) 150vw, 92vw" />
+        <Start lang={lang} src={shot('cards')} alt={t.start.alt} />
       </section>
 
       <section class="pane green">
@@ -121,10 +149,7 @@ const systems = [
           {t.phone.text.map(p => <p>{p}</p>)}
           <a class="more" href={root + t.phone.link[1]}>{t.phone.link[0]}</a>
         </div>
-        <div class="phones">
-          <Image class="shot" src={shot('phone-cards')} alt={t.phone.alts[0]} widths={[360, 780]} sizes="(max-width: 860px) 44vw, 24vw" />
-          <Image class="shot" src={shot('phone-decks')} alt={t.phone.alts[1]} widths={[360, 780]} sizes="(max-width: 860px) 44vw, 24vw" />
-        </div>
+        <Phone lang={lang} shot={shot} />
       </section>
     </div>
 
@@ -170,30 +195,8 @@ const systems = [
     </nav>
     <p>{t.foot.fan}</p>
   </footer>
+<script id="cards" type="application/json" is:inline set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />
 </Page>
-
 <script>
-  import { rose } from '../lib/glass.js';
-
-  /* The rose window takes the colors that are pressed; there is always at least one. */
-  const box = document.querySelector('#rose')!,
-    buttons = [...document.querySelectorAll<HTMLButtonElement>('.mana button')],
-    isOn = (b: HTMLButtonElement) => b.getAttribute('aria-pressed') === 'true';
-  for (const b of buttons)
-    b.addEventListener('click', () => {
-      if (isOn(b) && buttons.filter(isOn).length === 1) return;
-      b.setAttribute('aria-pressed', String(!isOn(b)));
-      const on = buttons.filter(isOn);
-      box.innerHTML = rose(on.map(x => [x.dataset.k, 1 / on.length]));
-    });
-
-  /* On a computer, the first button downloads the right installer. */
-  const link = document.querySelector<HTMLAnchorElement>('#download')!,
-    ua = navigator.userAgent,
-    system = navigator.maxTouchPoints > 1 && /Mac/.test(ua) ? null : /Windows NT/.test(ua) ? 'win' : /Macintosh/.test(ua) ? 'mac' : null,
-    url = system && link.dataset[system];
-  if (url) {
-    link.href = url;
-    link.textContent = link.dataset.for!.replace('{0}', system === 'win' ? 'Windows' : 'macOS');
-  }
+  import '../demos/rose.js';
 </script>

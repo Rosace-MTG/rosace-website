@@ -1,0 +1,32 @@
+---
+import { demos } from '../../demos/text.mjs';
+const { lang } = Astro.props,
+  t = demos[lang].find,
+  places = Object.entries(demos[lang].places);
+---
+
+<div class="demo finder" id="find">
+  <label class="field">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+    <input type="search" placeholder={t.placeholder} aria-label={t.label} autocomplete="off" spellcheck="false" />
+    <kbd>Ctrl K</kbd>
+  </label>
+  <div class="hits" aria-live="polite"><p>{t.idle}</p></div>
+  <p class="try">{t.try} {t.queries.map(q => <button type="button">{q}</button>)}</p>
+  <div class="shelf" aria-hidden="true">
+    {
+      places.map(([id, name]) => (
+        <div class="place" data-place={id}>
+          <div class="fan" />
+          <div class="pocket">
+            <b>{name}</b>
+            <span />
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
+<script>
+  import '../../demos/find.js';
+</script>

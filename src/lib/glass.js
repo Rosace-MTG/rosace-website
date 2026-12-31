@@ -89,67 +89,80 @@ export function band(shares, seed) {
   return `<svg class="glass" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><g stroke="${LEAD}" stroke-width="4">${panes.join('')}</g></svg>`;
 }
 
-/* A rose window: each color takes its share of the circle. "names" gives a tooltip to each sector. */
-export function rose(shares, names) {
+/* A rose window: each color takes its share of the circle.
+   cut:   the shares that decide how many pieces each color is cut into, when they differ from the ones drawn:
+          the glass keeps its pieces while the shares move
+   build: each piece gets what it takes to come and fit into place, from the heart outwards (see .rose in home.css) */
+export function rose(shares, { cut = shares, build = false } = {}) {
   const R = 200,
-    pt = (r, a) => {
+    xy = (r, a) => {
       const t = ((a - 90) * Math.PI) / 180;
-      return `${(R + r * Math.cos(t)).toFixed(1)},${(R + r * Math.sin(t)).toFixed(1)}`;
+      return [R + r * Math.cos(t), R + r * Math.sin(t)];
     },
+    pt = (r, a) =>
+      xy(r, a)
+        .map(v => v.toFixed(1))
+        .join(),
     ring = (r, s, a, b) => {
       // An arc cannot go all the way round: a single color is drawn as two halves
       const m = (a + b) / 2;
       return `M${pt(r, a)}A${r},${r} 0 0 1 ${pt(r, m)}A${r},${r} 0 0 1 ${pt(r, b)}L${pt(s, b)}A${s},${s} 0 0 0 ${pt(s, m)}A${s},${s} 0 0 0 ${pt(s, a)}Z`;
-    },
-    rnd = random('rose'),
-    path = (d, fill) => `<path d="${d}" fill="${fill}"/>`;
+    };
   let a = 0;
   const sectors = shares.map(([k, v]) => {
     const size = v * 360,
+      full = (cut.find(x => x[0] === k)?.[1] ?? v) * 360,
+      rnd = random('rose' + k), // the same glass for a color, whatever the others do
+      way = random('way' + k), // apart, so that building it does not change its tints
       part = [],
-      split = (n, f) => {
-        for (let i = 0; i < n; i++) f(a + (size * i) / n, size / n);
+      // Where a piece comes from: further out, a little turned
+      from = (r, m) => {
+        if (!build) return '';
+        const [x, y] = xy(46 + r * 0.32, m);
+        return ` style="--x:${(x - R).toFixed()}px;--y:${(y - R).toFixed()}px;--a:${((way() - 0.5) * 90).toFixed()}deg;--t:${Math.round(r * 4.2 + way() * 160)}ms"`;
       },
-      count = at => Math.max(1, Math.round(size / at));
-    split(count(6), (b, w) => part.push(path(ring(186, 197, b, b + w), tint(rnd, k, 0.34))));
-    split(count(18), (b, w) => {
+      path = (d, fill, r, m) => part.push(`<path d="${d}" fill="${fill}"${from(r, m)}/>`),
+      split = (at, f) => {
+        const n = Math.max(1, Math.round(full / at)),
+          w = size / n;
+        for (let i = 0; i < n; i++) f(a + w * i, w, a + w * (i + 0.5));
+      };
+    split(6, (b, w, m) => path(ring(186, 197, b, b + w), tint(rnd, k, 0.34), 197, m));
+    split(18, (b, w, m) => {
       const r = Math.min(20, ((161 * w * Math.PI) / 360) * 0.9),
-        [x, y] = pt(161, b + w / 2).split(',');
-      part.push(
-        path(ring(136, 186, b, b + w), mix(tint(rnd, k, 0.1), LEAD, 0.45)),
-        `<circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="${tint(rnd, k)}"/>`,
-        r > 7 ? `<circle cx="${x}" cy="${y}" r="${(r * 0.45).toFixed(1)}" fill="${rnd() > 0.5 ? AMBER : MILK}"/>` : '',
-      );
+        [x, y] = pt(161, m).split(','),
+        eye = (q, fill) =>
+          part.push(`<circle cx="${x}" cy="${y}" r="${q.toFixed(1)}" fill="${fill}"${from(172, m)}/>`),
+        heart = rnd() > 0.5 ? AMBER : MILK;
+      path(ring(136, 186, b, b + w), mix(tint(rnd, k, 0.1), LEAD, 0.45), 160, m);
+      eye(r, tint(rnd, k));
+      if (r > 7) eye(r * 0.45, heart);
     });
-    split(count(9), (b, w) => part.push(path(ring(124, 136, b, b + w), tint(rnd, k, 0.3))));
-    split(count(36), (b, w) => {
-      const m = b + w / 2,
-        h = Math.min(w, 60),
+    split(9, (b, w, m) => path(ring(124, 136, b, b + w), tint(rnd, k, 0.3), 130, m));
+    split(36, (b, w, m) => {
+      const h = Math.min(w, 60),
         petal = (r, s, t) =>
           `M${pt(r, m - h * s)}Q${pt(t * 0.8, m - h * s * 1.45)} ${pt(t, m)}Q${pt(t * 0.8, m + h * s * 1.45)} ${pt(r, m + h * s)}Z`;
-      part.push(
-        path(ring(60, 124, b, b + w), mix(tint(rnd, k, 0.08), LEAD, 0.42)),
-        path(petal(60, 0.4, 121), tint(rnd, k, 0.14)),
-        path(petal(60, 0.18, 98), mix(GLASS[k], '#ffffff', 0.45)),
-        path(ring(27, 60, b, b + w), tint(rnd, k, 0.22)),
-      );
+      path(ring(60, 124, b, b + w), mix(tint(rnd, k, 0.08), LEAD, 0.42), 80, m);
+      path(petal(60, 0.4, 121), tint(rnd, k, 0.14), 100, m);
+      path(petal(60, 0.18, 98), mix(GLASS[k], '#ffffff', 0.45), 110, m);
+      path(ring(27, 60, b, b + w), tint(rnd, k, 0.22), 40, m);
     });
     a += size;
-    return `<g>${names ? `<title>${names(k, v)}</title>` : ''}${part.join('')}</g>`;
+    return `<g>${part.join('')}</g>`;
   });
-  return `<svg class="rose" viewBox="0 0 400 400" aria-hidden="true"><g stroke="${LEAD}" stroke-width="3.2" stroke-linejoin="round"><circle cx="200" cy="200" r="198" fill="${LEAD}"/>${sectors.join('')}<circle cx="200" cy="200" r="27" fill="${AMBER}"/><rect x="190" y="186" width="20" height="28" rx="2.5" fill="${MILK}"/></g></svg>`;
+  return `<svg class="rose${build ? ' build' : ''}" viewBox="0 0 400 400" aria-hidden="true"><g stroke="${LEAD}" stroke-width="3.2" stroke-linejoin="round"><circle cx="200" cy="200" r="198" fill="${LEAD}"/>${sectors.join('')}<circle cx="200" cy="200" r="27" fill="${AMBER}"/><rect x="190" y="186" width="20" height="28" rx="2.5" fill="${MILK}"/></g></svg>`;
 }
 
-/* A thin strip of glass, in the same proportions. */
-export const strip = shares =>
-  `<span class="glaze" aria-hidden="true">${shares.map(([k, v]) => `<i style="flex-grow:${v.toFixed(3)};background:${GLASS[k]}"></i>`).join('')}</span>`;
-
-/* Under a card: a short line of glass in the colors of its identity, which lights up when the card is pointed at. */
-export function hue(colors) {
-  const own = WHEEL.filter(k => k !== 'C' && colors?.includes(k)),
-    list = own.length ? own : ['C'],
-    step = 100 / list.length;
-  return `<i class="hue" aria-hidden="true" style="--n:${list.length};--h:linear-gradient(90deg,${list
-    .map((k, n) => `var(--${k}) ${+(n * step).toFixed(1)}% ${+((n + 1) * step).toFixed(1)}%`)
-    .join(',')})"></i>`;
+/* The same shares as light: what the window throws on the floor. */
+export function light(shares) {
+  let a = 0;
+  return `conic-gradient(${shares
+    .map(([k, v]) => {
+      const b = a,
+        c = GLASS[k];
+      a += v * 360;
+      return `${c} ${(b + v * 50).toFixed(1)}deg ${(a - v * 50).toFixed(1)}deg`;
+    })
+    .join(',')},${GLASS[shares[0][0]]} ${(360 + shares[0][1] * 50).toFixed(1)}deg)`;
 }
