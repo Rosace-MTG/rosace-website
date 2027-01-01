@@ -14,7 +14,7 @@ import Phone from './demos/Phone.astro';
 import cards from '../data/cards.json';
 import { demos } from '../demos/text.mjs';
 import { home } from '../i18n.mjs';
-import { BASE, REPO } from '../site.mjs';
+import { BASE, REPO, SITE } from '../site.mjs';
 import { colorShares, light, rose } from '../lib/glass.js';
 import { latestRelease } from '../lib/release.mjs';
 import '../styles/home.css';
@@ -25,6 +25,7 @@ const { lang } = Astro.props;
 const t = home[lang],
   root = lang === 'fr' ? BASE : `${BASE}${lang}/`,
   other = lang === 'fr' ? [`${BASE}en/`, 'en'] : [BASE, 'fr'],
+  line = ({ about, title }) => ({ about, text: title }),
   fill = (text, v) => text.replace('{0}', v),
   github = `https://github.com/${REPO}`;
 const release = await latestRelease();
@@ -48,13 +49,42 @@ const faces = import.meta.glob('../assets/cards/*.webp', { eager: true, import: 
       }),
     ),
   };
+/* For search engines: nothing here that the page does not show. No rating, since there is none. */
+const address = SITE + (lang === 'fr' ? '/' : `/${lang}/`),
+  about = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'SoftwareApplication',
+        '@id': `${SITE}/#app`,
+        name: 'Rosace',
+        url: address,
+        description: t.hero.answer,
+        operatingSystem: `${t.get.win[1]}, ${t.get.mac[1]}`,
+        applicationCategory: 'UtilitiesApplication',
+        ...(release.version && { softwareVersion: release.version }),
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+        sameAs: github,
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${address}#faq`,
+        inLanguage: lang,
+        mainEntity: t.faq.list.map(([name, text]) => ({
+          '@type': 'Question',
+          name,
+          acceptedAnswer: { '@type': 'Answer', text },
+        })),
+      },
+    ],
+  };
 const systems = [
   ['win', t.get.win],
   ['mac', t.get.mac],
 ];
 ---
 
-<Page lang={lang} title={t.title} description={t.description}>
+<Page lang={lang} title={t.title} description={t.description} data={about}>
   <Glass />
   <header class="top">
     <a class="brand" href={root}><Mark /><span>Rosace</span></a>
@@ -71,7 +101,7 @@ const systems = [
       <div class="cast" aria-hidden="true"><i class="on" style={`background:${light(colorShares([]))}`}></i><i></i></div>
       <i class="halo" aria-hidden="true" style={`background:${light(colorShares([]))}`}></i>
       <div class="say">
-        <h1><Lit text={t.hero.title} /></h1>
+        <h1><Lit {...line(t.hero)} /></h1>
         <p>{t.hero.text}</p>
         <div class="acts">
           <a
@@ -106,12 +136,16 @@ const systems = [
       <div><img src={data.cards.find(c => c.id === 'arcbound-whelp').big} width="480" height="670" alt="" /><i><Mark /></i></div>
     </div>
 
+    <p class="answer"><span>{t.hero.answer}</span></p>
+
     <div class="nave">
       <section class="pane blue">
         <Shards n={1} />
         <div class="say">
-          <h2><Lit text={t.find.title} /></h2>
-          {t.find.text.map(p => <p>{p}</p>)}
+          <h2><Lit {...line(t.find)} /></h2>
+          <p>{t.find.text[0]}</p>
+          <h3>{t.find.sub}</h3>
+          <p>{t.find.text[1]}</p>
           <a class="more" href={root + t.find.link[1]}>{t.find.link[0]}</a>
         </div>
         <Find lang={lang} />
@@ -120,8 +154,10 @@ const systems = [
       <section class="pane violet">
         <Shards n={2} />
         <div class="say">
-          <h2><Lit text={t.build.title} /></h2>
-          {t.build.text.map(p => <p>{p}</p>)}
+          <h2><Lit {...line(t.build)} /></h2>
+          <p>{t.build.text[0]}</p>
+          <h3>{t.build.sub}</h3>
+          <p>{t.build.text[1]}</p>
           <a class="more" href={root + t.build.link[1]}>{t.build.link[0]}</a>
         </div>
         <Build lang={lang} />
@@ -130,7 +166,7 @@ const systems = [
       <section class="pane red">
         <Shards n={3} />
         <div class="say">
-          <h2><Lit text={t.buy.title} /></h2>
+          <h2><Lit {...line(t.buy)} /></h2>
           {t.buy.text.map(p => <p>{p}</p>)}
           <a class="more" href={root + t.buy.link[1]}>{t.buy.link[0]}</a>
         </div>
@@ -140,7 +176,7 @@ const systems = [
       <section class="pane amber">
         <Shards n={4} />
         <div class="say">
-          <h2><Lit text={t.worth.title} /></h2>
+          <h2><Lit {...line(t.worth)} /></h2>
           {t.worth.text.map(p => <p>{p}</p>)}
           <a class="more" href={root + t.worth.link[1]}>{t.worth.link[0]}</a>
         </div>
@@ -150,7 +186,7 @@ const systems = [
       <section class="pane milk wide">
         <Shards n={5} plain />
         <div class="say">
-          <h2><Lit text={t.start.title} /></h2>
+          <h2><Lit {...line(t.start)} /></h2>
           <ol>{t.start.steps.map(([verb, rest]) => <li><b>{verb}</b> {rest}</li>)}</ol>
           <a class="more" href={root + t.start.link[1]}>{t.start.link[0]}</a>
         </div>
@@ -160,7 +196,7 @@ const systems = [
       <section class="pane green">
         <Shards n={6} />
         <div class="say">
-          <h2><Lit text={t.phone.title} /></h2>
+          <h2><Lit {...line(t.phone)} /></h2>
           {t.phone.text.map(p => <p>{p}</p>)}
           <a class="more" href={root + t.phone.link[1]}>{t.phone.link[0]}</a>
         </div>
@@ -169,17 +205,32 @@ const systems = [
     </div>
 
     <section class="own">
-      <h2><Lit text={t.own.title} /></h2>
+      <h2><Lit {...line(t.own)} /></h2>
       <div>
         <p>{t.own.text}</p>
         <a class="more" href={root + t.own.link[1]}>{t.own.link[0]}</a>
       </div>
     </section>
 
+    <section class="own faq" id="faq">
+      <h2><Lit {...line(t.faq)} /></h2>
+      <div>
+        {
+          t.faq.list.map(([question, answer]) => (
+            <>
+              <h3>{question}</h3>
+              <p>{answer}</p>
+            </>
+          ))
+        }
+        <a class="more" href={root + t.faq.link[1]}>{t.faq.link[0]}</a>
+      </div>
+    </section>
+
     <section class="get" id="get">
       <div class="last" aria-hidden="true" set:html={rose(colorShares([]))} />
             <div class="in">
-        <h2><Lit text={t.get.title} /></h2>
+        <h2><Lit {...line(t.get)} /></h2>
         <div class="systems">
           {
             systems.map(([k, [name, detail]]) => (

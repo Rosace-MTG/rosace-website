@@ -1,6 +1,6 @@
 ---
-title: Import your collection
-description: Import a CSV export from ManaBox or Moxfield, and update it later without duplicates.
+title: Import a ManaBox or Moxfield Magic collection
+description: Import a CSV export from ManaBox or Moxfield into Rosace, and update your Magic collection later without duplicates.
 ---
 
 ## Which files work

@@ -1,6 +1,6 @@
 ---
-title: Raccourcis clavier
-description: Les raccourcis de Rosace.
+title: Raccourcis clavier de Rosace
+description: 'Les raccourcis clavier de Rosace, le gestionnaire de collection Magic: The Gathering pour Windows et macOS.'
 ---
 
 Sur Mac, remplace <kbd>Ctrl</kbd> par <kbd>Cmd</kbd>.

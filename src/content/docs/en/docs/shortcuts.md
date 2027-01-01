@@ -1,6 +1,6 @@
 ---
-title: Keyboard shortcuts
-description: The shortcuts of Rosace.
+title: Keyboard shortcuts of Rosace
+description: 'The keyboard shortcuts of Rosace, the Magic: The Gathering collection manager for Windows and macOS.'
 ---
 
 On a Mac, use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>.

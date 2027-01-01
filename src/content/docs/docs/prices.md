@@ -1,6 +1,6 @@
 ---
-title: Suivre les prix
-description: D’où viennent les prix, quand ils changent, et comment lire la courbe de ta collection.
+title: Suivre la valeur de sa collection Magic
+description: 'Combien vaut ta collection Magic : d’où viennent les prix Cardmarket de Rosace, quand ils changent et comment lire la courbe.'
 ---
 
 ## D’où viennent les prix

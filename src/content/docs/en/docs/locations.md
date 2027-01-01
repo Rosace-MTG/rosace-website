@@ -1,6 +1,6 @@
 ---
-title: Store and lend
-description: Tell Rosace where your cards are, move them, and find the ones you lent.
+title: Store and lend your Magic cards
+description: Note in Rosace which box or binder holds each Magic card, move your cards, and find the ones you lent.
 ---
 
 A **location** is a real place: a box, a binder, a shelf. It tells you where to go and get a card.

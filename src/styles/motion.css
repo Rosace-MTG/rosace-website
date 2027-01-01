@@ -75,6 +75,8 @@
   --g3: #ff5a70;
   --g4: #45c98b;
 }
+/* The title itself too, until motion.js has cut it into letters */
+.moves .lit:not(.on),
 .moves .lit i {
   color: transparent;
   -webkit-text-stroke: 1px #a99dba;
@@ -259,7 +261,7 @@
     font-size: clamp(44px, 13vw, 88px);
   }
   .moves #rose {
-    width: clamp(170px, calc(100svh - 520px), min(100%, 460px));
+    width: clamp(170px, calc(100svh - 580px), min(100%, 460px));
   }
   .moves .hero .hint {
     display: none;

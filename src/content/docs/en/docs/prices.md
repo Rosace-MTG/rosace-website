@@ -1,6 +1,6 @@
 ---
-title: Follow prices
-description: Where prices come from, when they change, and how to read the curve of your collection.
+title: Follow the value of your Magic collection
+description: 'What your Magic collection is worth: where the Cardmarket prices in Rosace come from, when they change, and how to read the curve.'
 ---
 
 ## Where prices come from

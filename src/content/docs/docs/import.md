@@ -1,6 +1,6 @@
 ---
-title: Importer sa collection
-description: Importer un export CSV de ManaBox ou de Moxfield, et le mettre à jour plus tard sans doublon.
+title: Importer une collection Magic ManaBox ou Moxfield
+description: Importer dans Rosace un export CSV de ManaBox ou de Moxfield, et mettre à jour ta collection Magic plus tard sans doublon.
 ---
 
 ## Quels fichiers fonctionnent

@@ -1,6 +1,6 @@
 ---
-title: Data and privacy
-description: Where your collection is, how to back it up, and what Rosace sends over the internet.
+title: Data and privacy of your Magic collection
+description: Where Rosace keeps your Magic collection on your computer, how to back it up, and what the app sends over the internet.
 ---
 
 ## Where is my collection?

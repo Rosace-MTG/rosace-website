@@ -7,7 +7,7 @@ sidebar:
 
 ## Publisher
 
-This website is published by a private individual, on a non-professional basis. To get in touch, [write on GitHub](https://github.com/raphaelMrci/mtg-collection/issues).
+This website is published by a private individual, on a non-professional basis. To get in touch, [write on GitHub](https://github.com/Rosace-MTG/rosace/issues).
 
 ## Host
 

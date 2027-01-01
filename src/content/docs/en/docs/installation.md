@@ -1,6 +1,6 @@
 ---
-title: Install Rosace
-description: Download Rosace, get past the first launch warning, and stay up to date.
+title: Install Rosace on Windows or macOS
+description: 'Download Rosace, the free Magic: The Gathering collection manager, get past the first launch warning, and stay up to date.'
 ---
 
 Download the installer from the [home page](../../#get), then open it.
@@ -14,7 +14,7 @@ Rosace is not signed with a paid certificate. Windows and macOS do not know it, 
 
 ## macOS
 
-The installer suits both Apple Silicon and Intel Macs.
+You need macOS 13 (Ventura) or later. The installer suits both Apple Silicon and Intel Macs.
 
 1. Open the `.dmg` file and drag Rosace to the **Applications** folder.
 2. Open Rosace. macOS refuses: close the message.

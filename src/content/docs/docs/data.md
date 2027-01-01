@@ -1,6 +1,6 @@
 ---
-title: Données et vie privée
-description: Où est ta collection, comment la sauvegarder, et ce que Rosace envoie sur internet.
+title: Données et vie privée de ta collection Magic
+description: Où Rosace garde ta collection Magic sur ton ordinateur, comment la sauvegarder, et ce que l’application envoie sur internet.
 ---
 
 ## Où est ma collection ?

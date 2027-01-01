@@ -1,6 +1,6 @@
 ---
-title: Construire un deck
-description: Decks virtuels et decks montés, construction, cartes à sortir des boîtes et analyse.
+title: Construire un deck Magic avec ses cartes
+description: 'Créer un deck Magic dans Rosace avec les cartes que tu possèdes : courbe de mana, légalité, cartes à sortir des boîtes et cartes manquantes.'
 ---
 
 ## Virtuel ou monté

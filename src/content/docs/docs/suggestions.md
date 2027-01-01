@@ -1,6 +1,6 @@
 ---
-title: Suggestions et combos
-description: Ce qui manque à ton deck Commander, les cartes qui vont bien ensemble et les combos à une carte près.
+title: Suggestions et combos pour un deck Commander
+description: Ce qui manque à ton deck Magic Commander, les cartes qui vont bien ensemble et les combos à une carte près, dans Rosace.
 ---
 
 Dans un deck, ouvre **Construire > Suggestions**. Tes propres cartes passent d’abord.

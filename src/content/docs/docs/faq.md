@@ -1,6 +1,6 @@
 ---
-title: Questions fréquentes
-description: Prix, téléphone, formats de fichiers, langues, sauvegarde et aide.
+title: Questions fréquentes sur Rosace
+description: 'Gratuité, hors ligne, téléphone, Linux, formats de fichiers : les réponses sur Rosace, le gestionnaire de collection Magic: The Gathering.'
 ---
 
 ## Est-ce vraiment gratuit ?
@@ -21,11 +21,11 @@ Pas encore. En attendant, tu peux [ouvrir ta collection sur ton téléphone](../
 
 ## Et sur Linux ?
 
-Il n’y a pas d’installeur. Rosace fonctionne en revanche depuis le code source : les commandes sont dans le [README](https://github.com/raphaelMrci/mtg-collection#development).
+Il n’y a pas d’installeur. Rosace fonctionne en revanche depuis le code source : les commandes sont dans le [README](https://github.com/Rosace-MTG/rosace#development).
 
 ## Mon outil n’est ni ManaBox ni Moxfield
 
-Vois s’il sait exporter dans l’un de ces deux formats. Sinon, [demande l’ajout de son format](https://github.com/raphaelMrci/mtg-collection/issues) en joignant un petit fichier d’exemple.
+Vois s’il sait exporter dans l’un de ces deux formats. Sinon, [demande l’ajout de son format](https://github.com/Rosace-MTG/rosace/issues) en joignant un petit fichier d’exemple.
 
 ## Une carte a la mauvaise édition
 
@@ -41,4 +41,4 @@ Ils sont actualisés une fois par jour. Regarde **Réglages > Prix des cartes** 
 
 ## J’ai trouvé un problème
 
-[Décris-le sur GitHub](https://github.com/raphaelMrci/mtg-collection/issues), avec ta version de Rosace, visible en bas des réglages. Une capture d’écran aide beaucoup.
+[Décris-le sur GitHub](https://github.com/Rosace-MTG/rosace/issues), avec ta version de Rosace, visible en bas des réglages. Une capture d’écran aide beaucoup.

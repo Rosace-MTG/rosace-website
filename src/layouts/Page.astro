@@ -1,7 +1,7 @@
 ---
 import '../styles/fonts.css';
 import { BASE, SITE } from '../site.mjs';
-const { lang, title, description } = Astro.props;
+const { lang, title, description, data } = Astro.props;
 const path = lang === 'fr' ? '/' : `/${lang}/`;
 ---
 
@@ -31,6 +31,7 @@ const path = lang === 'fr' ? '/' : `/${lang}/`;
     <meta property="og:image" content={SITE + '/og.png'} />
     <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />
   </head>
   <body><slot /></body>
 </html>

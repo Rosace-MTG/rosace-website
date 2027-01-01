@@ -1,6 +1,6 @@
 ---
-title: Acheter ce qui manque
-description: Une seule liste d’achat pour tous tes decks, à coller dans Cardmarket.
+title: Acheter les cartes Magic qui manquent
+description: Une seule liste d’achat pour les cartes Magic qui manquent à tous tes decks, à coller dans Cardmarket.
 ---
 
 La page **Achats** additionne ce qui manque à tes decks et les cartes dont tu as envie.

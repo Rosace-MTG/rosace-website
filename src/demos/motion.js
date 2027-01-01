@@ -16,6 +16,24 @@ if (root.classList.contains('moves')) {
       return y;
     };
 
+  /* Titles are cut into letters here rather than in the page, where search engines would read them twice. */
+  for (const el of $$('.lit')) {
+    const title = el.parentElement;
+    title.setAttribute('aria-label', title.textContent.trim());
+    let i = 0;
+    const words = el.textContent.split(' ').map(word => {
+      const w = document.createElement('span');
+      for (const c of word) {
+        const letter = document.createElement('i');
+        letter.textContent = c;
+        letter.style = `--i:${i};--g:var(--g${i++ % 5})`;
+        w.append(letter);
+      }
+      return w;
+    });
+    el.replaceChildren(...words.flatMap((w, n) => (n ? [' ', w] : [w])));
+  }
+
   const stage = $('.stage'),
     say = $('.hero .say'),
     mana = $('.hero .mana'),

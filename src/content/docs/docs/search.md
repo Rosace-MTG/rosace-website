@@ -1,6 +1,6 @@
 ---
-title: Chercher une carte
-description: Recherche rapide, filtres de couleurs et syntaxe avancée de Scryfall.
+title: Chercher une carte dans sa collection Magic
+description: 'Retrouver une carte Magic dans ta collection avec Rosace : recherche rapide, filtres de couleurs et syntaxe avancée de Scryfall.'
 ---
 
 ## La recherche rapide

@@ -1,6 +1,6 @@
 ---
-title: Build a deck
-description: Virtual and assembled decks, building, pulling cards from your boxes, and analysis.
+title: Build a Magic deck with the cards you own
+description: 'Create a Magic deck in Rosace with the cards you own: mana curve, legality, cards to pull from your boxes and missing cards.'
 ---
 
 ## Virtual or assembled

@@ -1,6 +1,6 @@
 ---
-title: Search for a card
-description: Quick search, color filters and Scryfall’s advanced syntax.
+title: Search for a card in your Magic collection
+description: 'Find a Magic card in your collection with Rosace: quick search, color filters and Scryfall’s advanced syntax.'
 ---
 
 ## Quick search

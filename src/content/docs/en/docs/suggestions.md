@@ -1,6 +1,6 @@
 ---
-title: Suggestions and combos
-description: What your Commander deck lacks, the cards that go well together, and combos that are one card away.
+title: Suggestions and combos for a Commander deck
+description: What your Magic Commander deck lacks, the cards that go well together, and combos that are one card away, in Rosace.
 ---
 
 In a deck, open **Build > Suggestions**. Your own cards come first.

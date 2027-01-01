@@ -7,7 +7,7 @@ sidebar:
 
 ## Éditeur
 
-Ce site est édité par un particulier, à titre non professionnel. Pour le contacter, [écris sur GitHub](https://github.com/raphaelMrci/mtg-collection/issues).
+Ce site est édité par un particulier, à titre non professionnel. Pour le contacter, [écris sur GitHub](https://github.com/Rosace-MTG/rosace/issues).
 
 ## Hébergeur
 

@@ -17,6 +17,7 @@ export default defineConfig({
       defaultLocale: 'root',
       locales: { root: { label: 'Français', lang: 'fr' }, en: { label: 'English', lang: 'en' } },
       social: [{ icon: 'github', label: 'GitHub', href: `https://github.com/${REPO}` }],
+      routeMiddleware: './src/head.ts',
       customCss: ['./src/styles/fonts.css', './src/styles/docs.css'],
       components: { Footer: './src/components/DocsFooter.astro' },
       head: [{ tag: 'meta', attrs: { property: 'og:image', content: `${SITE}/og.png` } }],

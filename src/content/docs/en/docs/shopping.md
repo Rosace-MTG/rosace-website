@@ -1,6 +1,6 @@
 ---
-title: Buy what is missing
-description: A single shopping list for all your decks, ready to paste into Cardmarket.
+title: Buy the Magic cards you are missing
+description: A single shopping list for the Magic cards all your decks are missing, ready to paste into Cardmarket.
 ---
 
 The **Shopping** page adds up what your decks are missing and the cards you would like.

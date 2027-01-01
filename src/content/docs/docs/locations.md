@@ -1,6 +1,6 @@
 ---
-title: Ranger et prêter
-description: Dire à Rosace où sont tes cartes, les déplacer, et retrouver celles que tu as prêtées.
+title: Ranger et prêter ses cartes Magic
+description: Noter dans Rosace quelle boîte ou quel classeur contient chaque carte Magic, déplacer tes cartes et retrouver celles que tu as prêtées.
 ---
 
 Un **emplacement** est un endroit réel : une boîte, un classeur, une étagère. Il te dit où aller chercher une carte.

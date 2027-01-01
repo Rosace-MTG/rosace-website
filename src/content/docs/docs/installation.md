@@ -1,6 +1,6 @@
 ---
-title: Installer Rosace
-description: Télécharger Rosace, passer l’avertissement du premier lancement, et rester à jour.
+title: Installer Rosace sur Windows ou macOS
+description: 'Télécharger Rosace, le gestionnaire gratuit de collection Magic: The Gathering, passer l’avertissement du premier lancement et rester à jour.'
 ---
 
 Télécharge l’installeur depuis la [page d’accueil](../../#get), puis ouvre-le.
@@ -14,7 +14,7 @@ Rosace n’est pas signée avec un certificat payant. Windows et macOS ne la con
 
 ## macOS
 
-L’installeur convient aux Mac Apple Silicon et Intel.
+Il faut macOS 13 (Ventura) ou plus récent. L’installeur convient aux Mac Apple Silicon et Intel.
 
 1. Ouvre le fichier `.dmg` et glisse Rosace dans le dossier **Applications**.
 2. Ouvre Rosace. macOS refuse : ferme le message.

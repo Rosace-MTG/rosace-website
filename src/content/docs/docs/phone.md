@@ -1,6 +1,6 @@
 ---
-title: Sur le téléphone
-description: Ouvrir ta collection sur un téléphone ou une tablette avec un QR code.
+title: Voir sa collection Magic sur son téléphone
+description: Ouvrir ta collection Magic sur un téléphone ou une tablette avec un QR code, par le wifi, depuis Rosace sur ton ordinateur.
 ---
 
 Rosace fonctionne sur ton ordinateur. Ton téléphone peut s’y connecter par le wifi, sans rien installer.

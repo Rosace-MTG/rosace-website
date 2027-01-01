@@ -1,6 +1,6 @@
 ---
-title: Premiers pas
-description: De l’installation à ton premier deck, en quelques minutes.
+title: Premiers pas avec sa collection Magic
+description: 'Installer Rosace, importer ta collection Magic: The Gathering depuis ManaBox ou Moxfield, ranger tes cartes et créer ton premier deck.'
 ---
 
 Rosace est une application pour Windows et macOS. Elle montre ta collection Magic en images, te dit où est rangée chaque carte, et t’aide à construire des decks avec ce que tu possèdes.
