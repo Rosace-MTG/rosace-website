@@ -22,7 +22,7 @@ L’installeur convient aux Mac Apple Silicon et Intel.
 
 ## Mises à jour
 
-Rosace vérifie au démarrage, puis toutes les six heures, si une nouvelle version existe. Un message te propose alors de l’installer. L’application redémarre toute seule et ta collection ne bouge pas.
+Rosace vérifie à chaque ouverture, puis toutes les six heures, si une nouvelle version existe. Un cadeau apparaît alors en bas de la fenêtre : ouvre-le, puis clique sur **Installer**. L’application redémarre toute seule et ta collection ne bouge pas.
 
 Certaines versions demandent de relancer l’installeur. Rosace te le dit et te donne le lien.
 
