@@ -22,7 +22,7 @@ You need macOS 13 (Ventura) or later. The installer suits both Apple Silicon and
 
 ## Updates
 
-Rosace looks for a new version when it starts, then every six hours. A message then offers to install it. The app restarts by itself and your collection does not change.
+Rosace looks for a new version each time it opens, then every six hours. A present then appears at the bottom of the window: open it, then click **Install**. The app restarts by itself and your collection does not change.
 
 Some versions need the installer to be run again. Rosace tells you so and gives you the link.
 
